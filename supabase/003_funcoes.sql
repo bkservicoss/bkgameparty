@@ -514,7 +514,7 @@ begin
     'anfitrioes', (select coalesce(json_agg(o.nome order by o.criado_em), '[]') from gp_anfitrioes o where o.festa_id = f and o.ativo),
     'palpites_abertos', x.palpites_abertos,
     'resultado', json_build_object('altura_mm', x.resultado_altura_mm, 'peso_g', x.resultado_peso_g),
-    'brincadeiras', (select coalesce(json_agg(json_build_object('id', id, 'nome', nome, 'liberada', liberada or sempre, 'sempre', sempre) order by ordem), '[]') from gp_brincadeiras where festa_id = f),
+    'brincadeiras', (select coalesce(json_agg(json_build_object('id', id, 'nome', nome, 'descricao', descricao, 'liberada', liberada or sempre, 'sempre', sempre) order by ordem), '[]') from gp_brincadeiras where festa_id = f),
     'convidados', (select coalesce(json_agg(json_build_object('id', c.id, 'nome', c.nome, 'sobrenome', c.sobrenome, 'telefone', c.telefone, 'criado_em', c.criado_em, 'altura_mm', p.altura_mm, 'peso_g', p.peso_g, 'palpite_em', p.criado_em) order by c.criado_em), '[]')
       from gp_convidados c left join gp_palpites p on p.convidado_id = c.id where c.festa_id = f and not c.teste))
     from gp_festas x where x.id = f);
@@ -526,6 +526,19 @@ declare a gp_anfitrioes := gp__anf(p_token);
 begin
   if a.id is null then return gp__err('Sessão expirada. Entre de novo.'); end if;
   update gp_brincadeiras set liberada = p_liberada where festa_id = a.festa_id and id = p_id and not sempre;
+  return json_build_object('ok', true);
+end $$;
+
+-- Anfitriões podem renomear cada brincadeira da festa (nome e descrição que os convidados veem)
+create or replace function equipe.gp_admin_brincadeira_nome(p_token text, p_id text, p_nome text, p_descricao text) returns json
+language plpgsql security definer set search_path = public as $$
+declare a gp_anfitrioes := gp__anf(p_token); n text := btrim(coalesce(p_nome,'')); d text := btrim(coalesce(p_descricao,''));
+begin
+  if a.id is null then return gp__err('Sessão expirada. Entre de novo.'); end if;
+  if char_length(n) < 2 or char_length(n) > 40 then return gp__err('O nome precisa ter de 2 a 40 caracteres.'); end if;
+  if char_length(d) > 160 then return gp__err('A descrição pode ter até 160 caracteres.'); end if;
+  update gp_brincadeiras set nome = n, descricao = d where festa_id = a.festa_id and id = p_id;
+  if not found then return gp__err('Brincadeira não encontrada.'); end if;
   return json_build_object('ok', true);
 end $$;
 

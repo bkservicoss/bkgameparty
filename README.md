@@ -61,15 +61,15 @@ Ao criar a festa, o banco copia para ela o conteúdo do modelo do tipo: brincade
 
 ## 3. Brincadeiras do Chá de Bebê
 
-Iguais às do app do Chá da Ana Helena, agora por festa. Cada jogo tem o botão **?** com o tutorial (aparece sozinho na primeira vez). Os textos usam o nome do bebê da festa (ex.: "BET da Ana Helena", "Para o Pedro").
+Iguais às do app do Chá da Ana Helena, agora por festa e com **nomes pela função** (no Chá da Ana Helena eles tinham nomes exclusivos, como "BET da Helena" e "Show do Bebezão"). Os anfitriões de cada festa podem **renomear** cada jogo e trocar a descrição na Área dos Papais → Brincadeiras → **Renomear** (botão **Nome padrão** volta ao nome original). Cada jogo tem o botão **?** com o tutorial (aparece sozinho na primeira vez). Os textos usam o nome do bebê da festa (ex.: "Para a Ana Helena", "Para o Pedro").
 
 | Brincadeira | Como funciona | Liberação |
 |---|---|---|
-| **BET do bebê** | Caça-níquel: o convidado digita altura (cm) e peso (kg), confirma e gira. Uma aposta por pessoa, com som de roleta e botão de som | Sempre liberada |
-| **Mensagem de Carinho** | Dois recados de até 500 caracteres: para o bebê e para os papais. Dá para voltar e editar | Sempre liberada |
+| **Palpite do Nascimento** | Caça-níquel: o convidado digita altura (cm) e peso (kg), confirma e gira. Uma aposta por pessoa, com som de roleta e botão de som | Sempre liberada |
+| **Mural de Recados** | Dois recados de até 500 caracteres: para o bebê e para os papais. Dá para voltar e editar | Sempre liberada |
 | **Palavra Secreta** | Cada convidado recebe uma palavra única; os papais sorteiam só entre as palavras que estão com alguém. Ganha a última que não saiu | Pelos papais |
-| **Show do Bebezão** | Verdadeiro ou falso ao vivo, todos contra todos. Começa com 20 afirmações (1 a 12 são **modelos sobre a família**, para os papais trocarem; 13 a 20 são curiosidades sobre bebês). Os papais podem editar, criar até 30 e apagar a última. Classificação: acertos › maior sequência › quem errou pela primeira vez mais tarde | Pelos papais |
-| **Jogo da Mímica** | 4 a 8 duplas, roleta de 8 temas no celular de quem faz a mímica, 60 segundos, papais marcam Acertou ou Pulou | Pelos papais |
+| **Verdadeiro ou Falso** | Verdadeiro ou falso ao vivo, todos contra todos. Começa com 20 afirmações (1 a 12 são **modelos sobre a família**, para os papais trocarem; 13 a 20 são curiosidades sobre bebês). Os papais podem editar, criar até 30 e apagar a última. Classificação: acertos › maior sequência › quem errou pela primeira vez mais tarde | Pelos papais |
+| **Mímica** | 4 a 8 duplas, roleta de 8 temas no celular de quem faz a mímica, 60 segundos, papais marcam Acertou ou Pulou | Pelos papais |
 | **Batata-Quente** | Inscrição, batata sorteada com prenda, papais decidem Cumpriu / Não cumpriu, estoura em 1 min 30 s. Fica quem sobrar | Pelos papais |
 
 ## 4. Área dos Papais
@@ -85,7 +85,7 @@ Acesso pelo link **Área dos Papais** no rodapé da festa ou pelo link com `#pap
 | Show do Bebezão | Soltar pergunta → soltar resposta → próxima → encerrar; contagem ao vivo, classificação e editor de perguntas |
 | Mímica | Montar duplas, chamar a dupla, roleta, 60 segundos, Acertou/Pulou, encerrar, reabrir, recomeçar e modo teste |
 | Batata-Quente | Rodadas, Cumpriu/Não cumpriu, eliminados, modo teste com bonecos e recomeçar |
-| Brincadeiras | Liberar ou bloquear cada brincadeira |
+| Brincadeiras | Liberar ou bloquear cada brincadeira e **Renomear** (nome de até 40 caracteres e descrição de até 160) |
 | Ajustes | Abrir ou encerrar as apostas da BET, ver quem tem acesso à festa, trocar a própria senha (pede a atual) e sair |
 
 ## 5. Painel da equipe BK
@@ -107,7 +107,8 @@ Se a sessão da Área da Equipe expirar, o painel pede para abrir a Área da Equ
 |---|---|
 | Banco: tabelas e modelos (`001`, `002`) | Aplicados |
 | Banco: funções (`003`) | Aplicadas em parte; falta a parte dos anfitriões (ver Pendências) |
-| Prévia na Área da Equipe (`004` + migração 013 do site da BK) | Pronta para aplicar |
+| Prévia na Área da Equipe (`004` + migração 013 do site da BK) | Aplicada |
+| Nomes dos jogos pela função (`005`) | Aplicada |
 | App (`index.html`) | Pronto |
 | GitHub Pages | A ligar (seção 8) |
 
@@ -171,7 +172,7 @@ Tabelas `gp_*` no esquema `public`, com RLS ligada e **sem acesso direto** para 
 | `gp_palpitar`, `gp_msg_minha`, `gp_msg_salvar` | BET e Mensagem de Carinho |
 | `gp_ps_estado`, `gp_ps_pegar`, `gp_sb_estado`, `gp_sb_responder`, `gp_mm_estado`, `gp_mm_girar`, `gp_bq_estado`, `gp_bq_participar` | Jogos do convidado |
 | `gp_anf_entrar(festa, login, senha)`, `gp_anf_sair(token)`, `gp_admin_trocar_senha(token, atual, nova)` | Sessão do anfitrião |
-| `gp_admin_*` (painel, brincadeira, excluir, palpites, resultado, mensagens, ps, sb, mm, bq) | Área dos Papais (recebem o token) |
+| `gp_admin_*` (painel, brincadeira, brincadeira_nome, excluir, palpites, resultado, mensagens, ps, sb, mm, bq) | Área dos Papais (recebem o token) |
 | `gp_equipe_festas()`, `gp_equipe_salvar_festa(...)`, `gp_equipe_anfitriao(...)` | Painel da equipe (só usuário logado da equipe BK) |
 
 ## 10. Estrutura do repositório
@@ -186,7 +187,8 @@ bkgameparty/
 │   ├── 001_tabelas.sql         # tabelas gp_*
 │   ├── 002_modelos.sql         # conteúdo do modelo Chá de Bebê
 │   ├── 003_funcoes.sql         # funções gp_* e permissões
-│   └── 004_divulgacao.sql      # linha da prévia na Área da Equipe
+│   ├── 004_divulgacao.sql      # linha da prévia na Área da Equipe
+│   └── 005_nomes_genericos.sql # nomes dos jogos pela função
 ├── .github/
 │   ├── divulgacao.py           # cópia igual de ferramentas/divulgacao.py do site da BK
 │   └── workflows/divulgacao.yml # rotina Prévia do WhatsApp
@@ -211,7 +213,8 @@ bkgameparty/
 - [x] Criar o repositório e copiar as brincadeiras do Chá da Ana Helena
 - [x] Tabelas e modelos no Supabase (`001`, `002`)
 - [ ] Aplicar a parte dos anfitriões das funções (`003`, a partir de `gp_anf_entrar`) e a atualização do `gp__equipe_ok` (2FA). O conector do Supabase pede confirmação porque há `delete` nas funções
-- [ ] Aplicar `004_divulgacao.sql` (prévia do BK Game Party na Área da Equipe)
+- [x] Aplicar `004_divulgacao.sql` (prévia do BK Game Party na Área da Equipe)
+- [x] Nomes dos jogos pela função e opção de renomear (`005`; a função `gp_admin_brincadeira_nome` entra junto com a parte dos anfitriões)
 - [ ] Ligar o GitHub Pages (seção 8)
 - [ ] Criar a primeira festa de teste no `#equipe` e um anfitrião
 - [ ] Testar todas as brincadeiras com dois ou três celulares

@@ -293,7 +293,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
     <button class="ajuda" data-tut="bet" aria-label="Como jogar">?</button>
     <button class="som" id="bSom" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
     <div class="luzes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="letreiro"><h2>BET {do_bebe}</h2><p id="saudacao">Gire e aposte na chegada {do_bebe}!</p></div>
+    <div class="letreiro"><h2>{n:bet}</h2><p id="saudacao">Gire e aposte na chegada {do_bebe}!</p></div>
     <div class="rolos" aria-hidden="true"><div class="rolo"><div class="fita"></div></div><div class="rolo"><div class="fita"></div></div><div class="rolo"><div class="fita"></div></div></div>
 
     <form id="fPalpite" novalidate>
@@ -310,7 +310,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
       <h3>Aposta registrada!</h3>
       <div class="medidas"><div><span id="fAltura">—</span><small>altura</small></div><div><span id="fPeso">—</span><small>peso</small></div></div>
       <p>Agora é torcer! Quando {o_bebe} nascer, os papais vão conferir quem acertou.</p>
-      <button class="btn girar" id="bIrMsg" style="font-size:18px">Deixar uma mensagem de carinho</button>
+      <button class="btn girar" id="bIrMsg" style="font-size:18px">Deixar um recado: {n:mensagem-carinho}</button>
       <button class="btn sec" id="bVerOutras" style="font-size:18px;background:transparent;color:#ffe3ea;border-color:#ffe3ea">Ver as brincadeiras</button>
     </div>
   </div>
@@ -372,7 +372,7 @@ textarea:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15
 <section class="tela" id="v-mensagem">
   <div class="carinho">
     <svg><use href="#coracao"/></svg>
-    <h1 class="script">Mensagem de Carinho</h1>
+    <h1 class="script">{n:mensagem-carinho}</h1>
     <p>Deixe um recadinho com amor. Os papais vão guardar cada palavra.</p>
   </div>
   <form class="cartao" id="fMsg" novalidate>
@@ -469,7 +469,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
   <div class="show">
     <button class="ajuda" data-tut="sb" aria-label="Como jogar">?</button>
     <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
-    <h2>Show do Bebezão</h2>
+    <h2>{n:show-bebezao}</h2>
     <p class="sub" id="sbTopo"></p>
     <div id="sbCorpo"><div class="espera"><b>Carregando…</b></div></div>
   </div>
@@ -525,7 +525,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
   <div class="mimica">
     <button class="ajuda" data-tut="mm" aria-label="Como jogar">?</button>
     <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
-    <h2>Jogo da Mímica</h2>
+    <h2>{n:jogo-mimica}</h2>
     <p class="sub" id="mmSub">Duplas, roleta de temas e 60 segundos!</p>
     <div id="mmCorpo"></div>
   </div>
@@ -561,7 +561,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
   <div class="bq">
     <button class="ajuda" data-tut="bq" aria-label="Como jogar">?</button>
     <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
-    <h2>Batata-Quente</h2>
+    <h2>{n:batata-quente}</h2>
     <p class="sub" id="bqSub">Passe a batata antes que ela esquente!</p>
     <div id="bqCorpo"></div>
   </div>
@@ -596,7 +596,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
   <div class="palco">
     <button class="ajuda" data-tut="ps" aria-label="Como jogar">?</button>
     <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
-    <h2>Palavra Secreta</h2>
+    <h2>{n:palavra-secreta}</h2>
     <p class="sub">Torça para a sua palavra não sair!</p>
     <span class="rot">Sua palavra secreta</span>
     <div id="psMinha"><div class="vazio-palco">Buscando sua palavra…</div></div>
@@ -662,16 +662,16 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
       <button class="chip on" data-p="pPalpites">Apostas</button>
       <button class="chip" data-p="pResultado">Resultado</button>
       <button class="chip" data-p="pMsg">Mensagens</button>
-      <button class="chip" data-p="pPS">Palavra Secreta</button>
-      <button class="chip" data-p="pSB">Show do Bebezão</button>
-      <button class="chip" data-p="pMM">Mímica</button>
-      <button class="chip" data-p="pBQ">Batata-Quente</button>
+      <button class="chip" data-p="pPS">{n:palavra-secreta}</button>
+      <button class="chip" data-p="pSB">{n:show-bebezao}</button>
+      <button class="chip" data-p="pMM">{n:jogo-mimica}</button>
+      <button class="chip" data-p="pBQ">{n:batata-quente}</button>
       <button class="chip" data-p="pBrinc">Brincadeiras</button>
       <button class="chip" data-p="pConfig">Ajustes</button>
     </div>
 
     <div class="painel on" id="pPalpites">
-      <div class="nums"><div><b id="nCad">0</b><span>cadastrados</span></div><div><b id="nPal">0</b><span>apostas na BET</span></div></div>
+      <div class="nums"><div><b id="nCad">0</b><span>cadastrados</span></div><div><b id="nPal">0</b><span>palpites ({n:bet})</span></div></div>
       <div class="cartao">
         <input class="busca" id="busca" placeholder="Procurar por nome ou telefone" autocomplete="off">
         <div id="lPalpites"></div>
@@ -736,7 +736,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
       <div class="cartao" style="margin-top:14px">
         <h3 style="color:var(--vinho);font-size:20px">Recomeçar o jogo</h3>
         <p class="nota" style="margin-top:4px">Apaga todas as respostas e volta para antes da 1ª pergunta. As perguntas continuam as mesmas.</p>
-        <button class="btn sec" id="bSBrec">Recomeçar o Show do Bebezão</button>
+        <button class="btn sec" id="bSBrec">Recomeçar o jogo</button>
       </div>
     </div>
 
@@ -747,7 +747,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
       <div class="cartao" style="margin-top:14px">
         <h3 style="color:var(--vinho);font-size:20px">Recomeçar a mímica</h3>
         <p class="nota" style="margin-top:4px">Zera o placar e volta para a montagem das duplas. As palavras já usadas continuam no fim da fila, para não repetir.</p>
-        <button class="btn sec" id="bMMrec">Recomeçar o Jogo da Mímica</button>
+        <button class="btn sec" id="bMMrec">Recomeçar o jogo</button>
       </div>
     </div>
 
@@ -756,20 +756,20 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
       <p class="erro" id="eBQ" style="text-align:center"></p>
       <div class="cartao" style="margin-top:14px"><h3 style="color:var(--vinho);font-size:20px">Participantes</h3><div id="aBQlista"></div></div>
       <div class="cartao" style="margin-top:14px">
-        <h3 style="color:var(--vinho);font-size:20px">Recomeçar a Batata-Quente</h3>
+        <h3 style="color:var(--vinho);font-size:20px">Recomeçar: {n:batata-quente}</h3>
         <p class="nota" style="margin-top:4px">Começa uma partida nova: todos voltam a poder clicar em Participar.</p>
-        <button class="btn sec" id="bBQrec">Recomeçar a Batata-Quente</button>
+        <button class="btn sec" id="bBQrec">Recomeçar o jogo</button>
       </div>
     </div>
 
     <div class="painel" id="pBrinc">
       <div class="cartao"><div id="lBrinc"></div>
-      <p class="nota">A BET {do_bebe} e a Mensagem de Carinho ficam sempre liberadas. As próximas brincadeiras entram nesta lista assim que forem criadas no app.</p></div>
+      <p class="nota">{n:bet} e {n:mensagem-carinho} ficam sempre liberadas. Toque em <b>Renomear</b> para trocar o nome e a descrição que os convidados veem. As próximas brincadeiras entram nesta lista assim que forem criadas no app.</p></div>
     </div>
 
     <div class="painel" id="pConfig">
       <div class="cartao">
-        <div class="troca"><div><b>Apostas da BET abertas</b><small>Desligue para ninguém mais apostar.</small></div><button class="sw" id="swAbertos" role="switch" aria-checked="true" aria-label="Apostas abertas"></button></div>
+        <div class="troca"><div><b>Palpites abertos ({n:bet})</b><small>Desligue para ninguém mais apostar.</small></div><button class="sw" id="swAbertos" role="switch" aria-checked="true" aria-label="Apostas abertas"></button></div>
         <p class="nota" id="anfLista"></p>
         <form id="fTroca" novalidate>
           <label for="tAtual">Trocar a minha senha</label>
@@ -813,11 +813,16 @@ let FESTA = null, festaInfo = null;
 const chaveConv = () => 'gp-convidado-' + FESTA, chaveAnf = () => 'gp-anf-' + FESTA;
 const fmtData = d => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', {day: 'numeric', month: 'long', year: 'numeric'});
 // textos com marcadores: {festa}, {bebe}, {o_bebe} (a Ana), {O_bebe} (A Ana), {do_bebe} (da Ana)
-const MARCA = /\{(festa|bebe|o_bebe|O_bebe|do_bebe)\}/;
+const MARCA = /\{(festa|bebe|o_bebe|O_bebe|do_bebe|n:[a-z-]+)\}/;
+// nomes padrão dos jogos (pela função); cada festa pode renomear na Área dos Papais
+const NOMES_PADRAO = {'bet': 'Palpite do Nascimento', 'mensagem-carinho': 'Mural de Recados', 'palavra-secreta': 'Palavra Secreta', 'show-bebezao': 'Verdadeiro ou Falso', 'jogo-mimica': 'Mímica', 'batata-quente': 'Batata-Quente'};
+let NOMES = {};
+function nomesDe(lista) { const n = {}; (lista || []).forEach(b => { n[b.id] = b.nome; }); const mudou = JSON.stringify(n) !== JSON.stringify(NOMES); NOMES = n; if (mudou) trocar(document.body); }
 function T(x) {
-  const f = festaInfo; if (!f) return String(x);
+  const nm = String(x).replace(/\{n:([a-z-]+)\}/g, (_, k) => NOMES[k] || NOMES_PADRAO[k] || k);
+  const f = festaInfo; if (!f) return nm;
   const o = f.artigo === 'o';
-  return String(x).replace(/\{festa\}/g, f.nome).replace(/\{do_bebe\}/g, (o ? 'do ' : 'da ') + f.homenageado)
+  return nm.replace(/\{festa\}/g, f.nome).replace(/\{do_bebe\}/g, (o ? 'do ' : 'da ') + f.homenageado)
     .replace(/\{O_bebe\}/g, (o ? 'O ' : 'A ') + f.homenageado).replace(/\{o_bebe\}/g, (o ? 'o ' : 'a ') + f.homenageado).replace(/\{bebe\}/g, f.homenageado);
 }
 const ORIG = new WeakMap();
@@ -908,7 +913,7 @@ $('fCadastro').addEventListener('submit', async e => {
 async function carregar() {
   estado = await rpc('gp_estado', {p_convidado: convidado.id});
   if (!estado.convidado) { convidado = null; gravar(chaveConv(), null); }
-  else if (estado.festa) definirFesta(estado.festa);
+  else { if (estado.festa) definirFesta(estado.festa); nomesDe(estado.brincadeiras); }
   return estado;
 }
 function irFortuneOuInicio() {
@@ -980,30 +985,30 @@ function somErro() { if (!audio()) return; const t = ac.currentTime + .02; nota(
 
 // tutoriais
 const TUT = {
-  bet: ['Como funciona a BET {do_bebe}', [
+  bet: ['Como funciona: {n:bet}', [
     'Digite a altura (em cm) e o peso (em kg) que você acha que {o_bebe} vai ter ao nascer.',
     'Confira, confirme e gire a máquina. Cada pessoa aposta uma vez só e não dá para mudar depois.',
     'Quando ela nascer, os papais conferem as apostas.',
     'Ganha o brinde quem acertar a altura e o peso exatos, os dois juntos.']],
-  ps: ['Como jogar a Palavra Secreta', [
+  ps: ['Como jogar: {n:palavra-secreta}', [
     'Ao entrar, você recebe uma palavra secreta só sua. Ninguém mais tem a mesma. Guarde segredo!',
     'Os papais sorteiam as palavras, uma de cada vez, e todos veem na hora.',
     'Verde com som de anel: não foi a sua, você continua. Vermelho: saiu a sua e você está fora.',
     'Ganha quem tiver a última palavra que não foi sorteada.',
     'Depois do primeiro sorteio, ninguém mais entra na rodada.']],
-  sb: ['Como jogar o Show do Bebezão', [
+  sb: ['Como jogar: {n:show-bebezao}', [
     'São afirmações de verdadeiro ou falso, lidas em voz alta pelos papais.',
     'Toque em Verdadeiro ou Falso. Dá para trocar enquanto a pergunta estiver aberta.',
     'Quando os papais soltam a resposta, sua escolha trava e aparece se você acertou.',
     'Pergunta sem resposta conta como erro.',
     'Vence quem acertar mais. Empate: maior sequência de acertos; depois, quem errou pela primeira vez mais tarde.']],
-  mm: ['Como jogar a Mímica', [
+  mm: ['Como jogar: {n:jogo-mimica}', [
     'Os papais montam as duplas e chamam uma de cada vez, escolhendo quem faz a mímica.',
     'Quem faz a mímica gira a roleta de temas no próprio celular.',
     'Os papais soltam os 60 segundos. Só o celular de quem faz a mímica mostra a palavra.',
     'Nada de falar! Só gestos. O parceiro adivinha, e os papais marcam Acertou ou Pulou.',
     'Vence a dupla com mais acertos.']],
-  bq: ['Como jogar a Batata-Quente', [
+  bq: ['Como jogar: {n:batata-quente}', [
     'Toque em Participar antes da primeira rodada começar.',
     'A batata cai com alguém sorteado, junto com uma prenda que todos veem.',
     'Cumpriu a prenda? A batata vai para outra pessoa. Não cumpriu? Você está fora. Quem decide são os papais.',
@@ -1364,7 +1369,7 @@ function bqDesenhar() {
   }
   if (e.status === 'fim') {
     sub.textContent = 'Fim de jogo!';
-    c.innerHTML = '<div class="bum">Campeão!</div><div class="prenda-card"><small>' + (e.campeao && e.campeao.id === convidado.id ? 'Parabéns, você venceu!' : 'Venceu a Batata-Quente') + '</small><b>' + esc(e.campeao ? e.campeao.nome : '') + '</b></div>' +
+    c.innerHTML = '<div class="bum">Campeão!</div><div class="prenda-card"><small>' + (e.campeao && e.campeao.id === convidado.id ? 'Parabéns, você venceu!' : 'Venceu o jogo') + '</small><b>' + esc(e.campeao ? e.campeao.nome : '') + '</b></div>' +
       (e.saiu_rodada.length ? '<p class="sub">Saíram na última rodada:</p>' + saiuHTML(e.saiu_rodada) : '');
     return;
   }
@@ -1468,7 +1473,7 @@ $('bAdmVoltar').addEventListener('click', () => { history.replaceState(null, '',
 async function carregarPainel() {
   const r = await rpc('gp_admin_painel', {p_token: senha});
   if (!r.ok) { senha = null; gravar(chaveAnf(), null); return false; }
-  painel = r;
+  painel = r; nomesDe(r.brincadeiras);
   $('admOla').textContent = 'Oi, ' + String(r.nome).split(' ')[0] + '!';
   $('anfLista').textContent = 'Com acesso a esta festa: ' + r.anfitrioes.join(', ') + '. Para incluir mais alguém ou recuperar uma senha, fale com a equipe da BK.';
   $('admLogin').hidden = true; $('admPainel').hidden = false;
@@ -1501,7 +1506,10 @@ function desenharPainel() {
   const q = $('busca').value.trim().toLowerCase(), qd = q.replace(/\D/g, '');
   const f = cs.filter(c => !q || (c.nome + ' ' + c.sobrenome).toLowerCase().includes(q) || (qd && c.telefone.includes(qd))).slice().reverse();
   $('lPalpites').innerHTML = f.length ? f.map(c => linhaPessoa(c, '<button class="x" data-x="' + esc(c.id) + '" aria-label="Excluir ' + esc(c.nome) + '">×</button>')).join('') : '<p class="vazio">Ninguém por aqui ainda.</p>';
-  $('lBrinc').innerHTML = painel.brincadeiras.map(b => '<div class="troca"><div><b>' + esc(b.nome) + '</b><small>' + (b.sempre ? 'Sempre liberada' : b.liberada ? 'Liberada para os convidados' : 'Bloqueada') + '</small></div><button class="sw" role="switch" aria-label="Liberar ' + esc(b.nome) + '" aria-checked="' + b.liberada + '" data-sw="' + esc(b.id) + '"' + (b.sempre ? ' disabled' : '') + '></button></div>').join('');
+  if (!$('lBrinc').contains(document.activeElement)) $('lBrinc').innerHTML = painel.brincadeiras.map(b => '<div class="troca" style="flex-wrap:wrap"><div style="flex:1"><b>' + esc(b.nome) + '</b><small>' + (b.sempre ? 'Sempre liberada' : b.liberada ? 'Liberada para os convidados' : 'Bloqueada') + '</small></div><button class="sw" role="switch" aria-label="Liberar ' + esc(b.nome) + '" aria-checked="' + b.liberada + '" data-sw="' + esc(b.id) + '"' + (b.sempre ? ' disabled' : '') + '></button>' +
+    '<details style="flex-basis:100%"><summary>Renomear</summary><form class="edit" data-ren="' + esc(b.id) + '" style="border:0;padding-top:0"><label>Nome</label><input name="nome" maxlength="40" value="' + esc(b.nome) + '">' +
+    '<label>Descrição que os convidados veem</label><textarea name="descricao" maxlength="160" style="min-height:70px">' + esc(b.descricao || '') + '</textarea>' +
+    '<div class="duo" style="margin-top:8px"><button class="btn sec" type="button" data-padrao="' + esc(b.id) + '" style="margin:0;min-height:44px;font-size:15px">Nome padrão</button><button class="btn" style="margin:0;min-height:44px;font-size:15px">Salvar</button></div><p class="erro"></p></form></details></div>').join('');
   $('swAbertos').setAttribute('aria-checked', painel.palpites_abertos);
   const res = painel.resultado;
   if (res.altura_mm != null && document.activeElement !== $('rAltura') && document.activeElement !== $('rPeso')) {
@@ -1515,7 +1523,12 @@ $('lPalpites').addEventListener('click', async e => {
   if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = '?'; b.style.background = '#b63a58'; b.style.color = '#fff'; b.setAttribute('aria-label', 'Toque de novo para excluir'); setTimeout(() => { if (b.isConnected) { b.dataset.conf = ''; b.textContent = '×'; b.style.background = ''; b.style.color = ''; } }, 3000); return; }
   try { await acao('gp_admin_excluir', {p_convidado: b.dataset.x}); } catch (err) { alertaErro(err); }
 });
+$('lBrinc').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, er = f.querySelector('.erro'); er.textContent = '';
+  try { await acao('gp_admin_brincadeira_nome', {p_id: f.dataset.ren, p_nome: f.nome.value, p_descricao: f.descricao.value}); document.activeElement.blur(); desenharPainel(); } catch (err) { er.textContent = err.message; }
+});
 $('lBrinc').addEventListener('click', async e => {
+  const pd = e.target.closest('[data-padrao]'); if (pd) { pd.closest('form').nome.value = NOMES_PADRAO[pd.dataset.padrao] || ''; return; }
   const s = e.target.closest('[data-sw]'); if (!s || s.disabled) return;
   try { await acao('gp_admin_brincadeira', {p_id: s.dataset.sw, p_liberada: s.getAttribute('aria-checked') !== 'true'}); } catch (err) { alertaErro(err); }
 });
@@ -1556,7 +1569,7 @@ async function carregarMsgs() {
     (m.para_anfitrioes ? '<p><em>Com Amor para os Papais</em>' + esc(m.para_anfitrioes) + '</p>' : '') + '</div>').join('') : '<p class="vazio">Nenhuma mensagem ainda.</p>';
 }
 $('bCopiaMsg').addEventListener('click', async () => {
-  const txt = T('Mensagens de Carinho — {festa}\n\n') + msgs.slice().reverse().map(m => m.nome +
+  const txt = T('{n:mensagem-carinho} — {festa}\n\n') + msgs.slice().reverse().map(m => m.nome +
     (m.para_homenageado ? T('\nCom Amor para {o_bebe}: ') + m.para_homenageado : '') + (m.para_anfitrioes ? '\nCom Amor para os Papais: ' + m.para_anfitrioes : '')).join('\n\n');
   try { await navigator.clipboard.writeText(txt); $('oMsg').textContent = 'Copiado! Cole no WhatsApp, num documento ou onde quiser guardar.'; }
   catch { $('oMsg').textContent = 'Não consegui copiar neste aparelho.'; }
@@ -1613,8 +1626,8 @@ $('bSBencerrar').addEventListener('click', async e => {
 });
 $('bSBrec').addEventListener('click', async e => {
   const b = e.currentTarget;
-  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Toque de novo para apagar as respostas'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Recomeçar o Show do Bebezão'; }, 3500); return; }
-  b.dataset.conf = ''; b.textContent = 'Recomeçar o Show do Bebezão';
+  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Toque de novo para apagar as respostas'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Recomeçar o jogo'; }, 3500); return; }
+  b.dataset.conf = ''; b.textContent = 'Recomeçar o jogo';
   try { const r = await rpc('gp_admin_sb_avancar', {p_token: senha, p_acao: 'recomecar'}); if (!r.ok) throw new Error(r.erro); await carregarSB(); } catch (err) { $('eSB').textContent = err.message; }
 });
 $('aSBlista').addEventListener('submit', async e => {
@@ -1639,7 +1652,7 @@ function desenharMMadm(ant) {
   $('aMMplacar').innerHTML = e.duplas.length ? e.placar.map((d, i) => '<div class="rank p' + (i + 1) + '"><span class="pos">' + (i + 1) + '</span><div class="quem"><b>' + esc(d.nome) + '</b><small>' + d.rodadas + (d.rodadas === 1 ? ' rodada' : ' rodadas') + '</small></div><span class="pts">' + d.acertos + '</span></div>').join('') : '<p class="vazio">Monte as duplas para começar.</p>';
   const chave = [e.liberada, e.status, r?.id, r?.tema, r?.encerrada, r?.acertos, r?.pulos, e.palavra, e.duplas.length, e.convidados.length, e.tem_rodadas, e.permite_repetidas].join('|');
   if (chave === mmA.chave) return; mmA.chave = chave;
-  let h = '<h2 style="font-size:34px">Mímica</h2>';
+  let h = '<h2 style="font-size:34px">{n:jogo-mimica}</h2>';
   if (!e.liberada) h += '<p class="sub">Os convidados ainda não veem este jogo.</p><button class="btn girar" data-mm="liberar" style="font-size:18px">Liberar para os convidados</button>';
   if (e.status === 'config') {
     if (!mmA.rascunho) mmA.rascunho = e.duplas.length ? e.duplas.map(d => [d.membros[0].id, d.membros[1].id]) : [['', ''], ['', ''], ['', ''], ['', '']];
@@ -1717,8 +1730,8 @@ $('aMM').addEventListener('click', async ev => {
 });
 $('bMMrec').addEventListener('click', async e => {
   const b = e.currentTarget;
-  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Toque de novo para zerar o placar'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Recomeçar o Jogo da Mímica'; }, 3500); return; }
-  b.dataset.conf = ''; b.textContent = 'Recomeçar o Jogo da Mímica';
+  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Toque de novo para zerar o placar'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Recomeçar o jogo'; }, 3500); return; }
+  b.dataset.conf = ''; b.textContent = 'Recomeçar o jogo';
   try { const x = await rpc('gp_admin_mm_acao', {p_token: senha, p_acao: 'recomecar'}); if (!x.ok) throw new Error(x.erro); mmA.rascunho = null; mmA.chave = null; await carregarMM(); } catch (err) { $('eMM').textContent = err.message; }
 });
 setInterval(() => {
@@ -1744,7 +1757,7 @@ function desenharBQadm(ant) {
   if (ant && ant.status === 'rodando' && (e.status === 'explodiu' || (e.status === 'fim' && e.estourou))) explosao();
   const chave = [e.liberada, e.status, e.rodada, e.portador?.id, e.prenda, e.ativos, e.participantes, e.passes, e.teste].join('|');
   if (chave === bqA.chave) return; bqA.chave = chave;
-  let h = '<h2 style="font-size:34px">Batata-Quente</h2>';
+  let h = '<h2 style="font-size:34px">{n:batata-quente}</h2>';
   if (!e.liberada) h += '<p class="sub">Os convidados ainda não veem este jogo.</p><button class="passar" style="font-size:20px;min-height:60px" data-bq="liberar">Liberar para os convidados</button>';
   const contagem = '<p class="sub">' + e.ativos + ' no jogo · ' + e.participantes + ' inscritos</p>';
   const saiu = e.saiu_rodada.length ? '<p class="sub">Saíram nesta rodada:</p>' + saiuHTML(e.saiu_rodada) : '';
@@ -1790,8 +1803,8 @@ $('aBQ').addEventListener('click', async ev => {
 });
 $('bBQrec').addEventListener('click', async e => {
   const b = e.currentTarget;
-  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Toque de novo para começar uma partida nova'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Recomeçar a Batata-Quente'; }, 3500); return; }
-  b.dataset.conf = ''; b.textContent = 'Recomeçar a Batata-Quente';
+  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Toque de novo para começar uma partida nova'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Recomeçar o jogo'; }, 3500); return; }
+  b.dataset.conf = ''; b.textContent = 'Recomeçar o jogo';
   try { const x = await rpc('gp_admin_bq_acao', {p_token: senha, p_acao: 'recomecar'}); if (!x.ok) throw new Error(x.erro); bqA.chave = null; await carregarBQ(); } catch (err) { $('eBQ').textContent = err.message; }
 });
 setInterval(() => {

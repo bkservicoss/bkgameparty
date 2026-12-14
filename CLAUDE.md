@@ -11,7 +11,7 @@ Projeto privado da BK Serviços & Sistemas.
 
 ## Mapa
 - `index.html`: o app inteiro (HTML, CSS e JavaScript). Telas: entrada (código da festa), cadastro, BET do bebê, lista de brincadeiras, Mensagem de Carinho, Show do Bebezão, Mímica, Batata-Quente, Palavra Secreta, Área dos Papais (`#papais`) e o painel da equipe (`#equipe`).
-- `supabase/001_tabelas.sql` (tabelas `gp_*`), `002_modelos.sql` (conteúdo do modelo Chá de Bebê), `003_funcoes.sql` (funções), `004_divulgacao.sql` (linha da prévia na Área da Equipe). Já aplicados no projeto Supabase; servem de registro e para recriar.
+- `supabase/001_tabelas.sql` (tabelas `gp_*`), `002_modelos.sql` (conteúdo do modelo Chá de Bebê), `003_funcoes.sql` (funções), `004_divulgacao.sql` (linha da prévia na Área da Equipe), `005_nomes_genericos.sql` (nomes pela função). Já aplicados no projeto Supabase; servem de registro e para recriar.
 - `previa.png` (1200 × 630) e `icone.png` (512 × 512), na identidade do BK Game Party; `marca/` com o logo e o símbolo.
 - `.github/workflows/divulgacao.yml` + `.github/divulgacao.py`: rotina **Prévia do WhatsApp** (cópia igual de `ferramentas/divulgacao.py` do `bkservicoss.github.io`).
 
@@ -26,6 +26,7 @@ Projeto privado da BK Serviços & Sistemas.
 - **Acessos:** a equipe BK cria as festas e libera login e senha de cada anfitrião (quantos precisar) no painel `#equipe`, que usa a sessão da Área da Equipe (`localStorage` `bk-equipe-sessao`, mesmo endereço) e exige `equipe.pode('modulos','bk')` e 2FA confirmado (aal2) para quem tem autenticador. Anfitrião não cria outros anfitriões.
 - Anfitrião entra com código da festa + login + senha (bcrypt) e recebe um **token de sessão de 30 dias**; o banco guarda só o hash (sha256) em `gp_sessoes`. Senha nova ou acesso desligado derrubam as sessões. 5 erros bloqueiam o login da festa por 5 minutos.
 - Na interface do Chá de Bebê é sempre **"Área dos Papais"**, nunca "admin".
+- **Nomes dos jogos pela função** (Palpite do Nascimento, Mural de Recados, Palavra Secreta, Verdadeiro ou Falso, Mímica, Batata-Quente); os anfitriões renomeiam por festa (`gp_brincadeiras.nome`/`descricao`, `equipe.gp_admin_brincadeira_nome`). No app, nomes de jogo entram como marcador `{n:<id>}` (ids internos continuam: `bet`, `mensagem-carinho`, `palavra-secreta`, `show-bebezao`, `jogo-mimica`, `batata-quente`); padrões em `NOMES_PADRAO`. Nunca escrever nome de jogo fixo no texto.
 - Textos com o nome do bebê usam marcadores trocados pelo app: `{festa}`, `{bebe}`, `{o_bebe}` (a Ana), `{O_bebe}` (A Ana), `{do_bebe}` (da Ana). No banco, `gp__txt` faz o mesmo quando a festa é criada.
 - Medidas em inteiros: altura em **mm**, peso em **g**. Ganha só quem acerta os dois exatos.
 - Modelos (`gp_mod_*`) são copiados para a festa na criação (`gp__semear`): mudar um modelo não mexe em festas já criadas.
