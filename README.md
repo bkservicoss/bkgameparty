@@ -22,11 +22,12 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 4. [Área dos Papais](#4-área-dos-papais)
 5. [Painel da equipe BK](#5-painel-da-equipe-bk)
 6. [Estado do projeto](#6-estado-do-projeto)
-7. [Configuração](#7-configuração)
-8. [Banco de dados](#8-banco-de-dados)
-9. [Estrutura do repositório](#9-estrutura-do-repositório)
-10. [Segurança](#10-segurança)
-11. [Pendências](#11-pendências)
+7. [Identidade visual](#7-identidade-visual)
+8. [Configuração](#8-configuração)
+9. [Banco de dados](#9-banco-de-dados)
+10. [Estrutura do repositório](#10-estrutura-do-repositório)
+11. [Segurança](#11-segurança)
+12. [Pendências](#12-pendências)
 
 ---
 
@@ -40,7 +41,7 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 | Equipe BK | O endereço com `#equipe` no final |
 | Tipos de festa | **Chá de Bebê** (primeiro caso; brincadeiras vindas do app do Chá da Ana Helena). Outros tipos entram depois |
 | Cadastro do convidado | Nome, sobrenome e telefone, por festa (sem e-mail e sem senha). O aparelho lembra o cadastro de cada festa |
-| Visual | Tela de entrada e painel da equipe na marca BK; dentro da festa, o tema do tipo (Chá de Bebê = rosa da Ursinha) |
+| Visual | Tela de entrada, painel da equipe, ícone e prévia na identidade do BK Game Party (seção 7); dentro da festa, o tema do tipo (Chá de Bebê = rosa da Ursinha) |
 | Barra superior | Nome e data da festa, botão **Brincadeiras** e o link **BK Serviços ↗** (abre bkservicoss.com.br em nova aba) |
 | Prévia no WhatsApp | Metatags `og:`/`twitter:` no `index.html` com `previa.png` (1200 × 630), editáveis na Área da Equipe em *Comunicação → Link de divulgação* (site **BK Game Party**) e gravadas pela rotina *Prévia do WhatsApp* |
 
@@ -108,9 +109,34 @@ Se a sessão da Área da Equipe expirar, o painel pede para abrir a Área da Equ
 | Banco: funções (`003`) | Aplicadas em parte; falta a parte dos anfitriões (ver Pendências) |
 | Prévia na Área da Equipe (`004` + migração 013 do site da BK) | Pronta para aplicar |
 | App (`index.html`) | Pronto |
-| GitHub Pages | A ligar (seção 7) |
+| GitHub Pages | A ligar (seção 8) |
 
-## 7. Configuração
+## 7. Identidade visual
+
+<p align="center"><img src="marca/logo.png" alt="Logo do BK Game Party" width="260"></p>
+
+Explosão de confete colorida, três balões e a galera de braços erguidos em volta do letreiro **BK / GAME / PARTY**. Desenho original, inspirado nas referências de festa enviadas pelo dono.
+
+| Cor | Código | Uso |
+|---|---|---|
+| Coral | `#EF4B2C` | Botões, "GAME", destaques |
+| Roxo | `#5B2E83` | Títulos, "BK" e "PARTY", texto forte |
+| Amarelo | `#F6C23A` | Confete e balão |
+| Azul | `#5DB7E5` | Confete e balão |
+| Verde | `#9CC23A` | Confete |
+| Laranja BK | `#E47800` | Confete (liga com a marca BK) |
+| Creme | `#FFF8EE` | Fundo |
+
+| Arquivo | Uso |
+|---|---|
+| `marca/logo.svg` / `marca/logo.png` | Logo completo (PNG 1200 px, fundo transparente) |
+| `marca/simbolo.svg` | Símbolo sem texto (ícone da barra e do navegador) |
+| `marca/gerar.py` | Desenha os dois SVG (rodar no Codespaces: `python3 marca/gerar.py marca`) |
+| `icone.png`, `previa.png` | Ícone 512 × 512 e prévia do link 1200 × 630 |
+
+Fonte dos títulos: Montserrat ExtraBold Itálico (a mesma da marca BK). Dentro de cada festa vale o tema do tipo; a identidade do BK Game Party aparece na entrada, no painel da equipe, no ícone e na prévia do WhatsApp.
+
+## 8. Configuração
 
 | Item | Valor |
 |---|---|
@@ -121,7 +147,7 @@ Se a sessão da Área da Equipe expirar, o painel pede para abrir a Área da Equ
 
 Para publicar: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save.**
 
-## 8. Banco de dados
+## 9. Banco de dados
 
 Tabelas `gp_*` no esquema `public`, com RLS ligada e **sem acesso direto** para `anon`/`authenticated`. Tudo passa por funções `gp_*` no esquema **`equipe`** (o exposto pela API deste projeto); o app envia `Content-Profile: equipe`. Funções internas `gp__*` ficam no `public`, sem permissão de execução pela API.
 
@@ -148,13 +174,14 @@ Tabelas `gp_*` no esquema `public`, com RLS ligada e **sem acesso direto** para 
 | `gp_admin_*` (painel, brincadeira, excluir, palpites, resultado, mensagens, ps, sb, mm, bq) | Área dos Papais (recebem o token) |
 | `gp_equipe_festas()`, `gp_equipe_salvar_festa(...)`, `gp_equipe_anfitriao(...)` | Painel da equipe (só usuário logado da equipe BK) |
 
-## 9. Estrutura do repositório
+## 10. Estrutura do repositório
 
 ```
 bkgameparty/
 ├── index.html                  # o app inteiro (telas, estilos e script)
 ├── previa.png                  # prévia do link (1200 × 630)
 ├── icone.png                   # ícone do app (512 × 512)
+├── marca/                      # logo.svg, logo.png, simbolo.svg e gerar.py (identidade visual)
 ├── supabase/
 │   ├── 001_tabelas.sql         # tabelas gp_*
 │   ├── 002_modelos.sql         # conteúdo do modelo Chá de Bebê
@@ -168,7 +195,7 @@ bkgameparty/
 └── README.md
 ```
 
-## 10. Segurança
+## 11. Segurança
 
 | Ponto | Como está |
 |---|---|
@@ -179,16 +206,17 @@ bkgameparty/
 | Dados dos convidados | Telefones só aparecem para os anfitriões da própria festa |
 | Acesso às tabelas | Bloqueado; só as funções respondem, sempre dentro da festa certa |
 
-## 11. Pendências
+## 12. Pendências
 
 - [x] Criar o repositório e copiar as brincadeiras do Chá da Ana Helena
 - [x] Tabelas e modelos no Supabase (`001`, `002`)
 - [ ] Aplicar a parte dos anfitriões das funções (`003`, a partir de `gp_anf_entrar`) e a atualização do `gp__equipe_ok` (2FA). O conector do Supabase pede confirmação porque há `delete` nas funções
 - [ ] Aplicar `004_divulgacao.sql` (prévia do BK Game Party na Área da Equipe)
-- [ ] Ligar o GitHub Pages (seção 7)
+- [ ] Ligar o GitHub Pages (seção 8)
 - [ ] Criar a primeira festa de teste no `#equipe` e um anfitrião
 - [ ] Testar todas as brincadeiras com dois ou três celulares
 - [ ] Mímica: o tema "Menina" vem do modelo do Chá da Ana Helena; para chá de menino, criar o tema "Menino"
+- [x] Identidade visual do BK Game Party (logo, cores, ícone e prévia)
 - [ ] Próximos tipos de festa (aniversário, casamento…)
 
 <p align="center"><sub>Projeto privado · BK Serviços &amp; Sistemas</sub></p>

@@ -12,7 +12,7 @@ Projeto privado da BK Serviços & Sistemas.
 ## Mapa
 - `index.html`: o app inteiro (HTML, CSS e JavaScript). Telas: entrada (código da festa), cadastro, BET do bebê, lista de brincadeiras, Mensagem de Carinho, Show do Bebezão, Mímica, Batata-Quente, Palavra Secreta, Área dos Papais (`#papais`) e o painel da equipe (`#equipe`).
 - `supabase/001_tabelas.sql` (tabelas `gp_*`), `002_modelos.sql` (conteúdo do modelo Chá de Bebê), `003_funcoes.sql` (funções), `004_divulgacao.sql` (linha da prévia na Área da Equipe). Já aplicados no projeto Supabase; servem de registro e para recriar.
-- `previa.png` (1200 × 630) e `icone.png` (512 × 512).
+- `previa.png` (1200 × 630) e `icone.png` (512 × 512), na identidade do BK Game Party; `marca/` com o logo e o símbolo.
 - `.github/workflows/divulgacao.yml` + `.github/divulgacao.py`: rotina **Prévia do WhatsApp** (cópia igual de `ferramentas/divulgacao.py` do `bkservicoss.github.io`).
 
 ## Como rodar / publicar
@@ -45,7 +45,9 @@ Projeto privado da BK Serviços & Sistemas.
 - Se o dono colar um token ou senha no chat: não usar, não repetir, orientar a gerar outro e salvar direto no lugar seguro (GitHub Secrets ou Vault do Supabase).
 
 ## Identidade visual
-- Tela de entrada e painel da equipe: marca BK (Grafite `#1A1A1A`, Laranja BK `#E47800`, Laranja Profundo `#A85400`, Âmbar `#F0A83C`, Areia `#F5F1EB`; títulos em Montserrat ExtraBold Itálico).
+- **Identidade BK Game Party** (tela de entrada, painel da equipe, ícone e prévia): explosão de confete colorida, três balões e a galera de braços erguidos em volta do letreiro "BK / GAME / PARTY". Arquivos em `marca/` (`logo.svg`, `logo.png` 1200 px com fundo transparente, `simbolo.svg` sem texto, `gerar.py` que desenha os dois SVG). No `index.html` viram os símbolos `#gpLogo` e `#gp`.
+- Cores: Coral `#EF4B2C` (botões e destaques), Roxo `#5B2E83` (títulos e texto forte), Amarelo `#F6C23A`, Azul `#5DB7E5`, Verde `#9CC23A`, Laranja BK `#E47800`, fundo Creme `#FFF8EE`. Títulos em Montserrat ExtraBold Itálico (a fonte da marca BK); texto em Fredoka no app.
+- O desenho é original: inspirado nas referências do dono (confete, balões, gente comemorando), sem copiar nenhuma.
 - Festa de Chá de Bebê: tema rosa da Ursinha (Fredoka e Dancing Script), igual ao app do Chá da Ana Helena.
 - **Barra superior com o link "BK Serviços ↗"** para `https://bkservicoss.com.br/` em nova aba (`target="_blank" rel="noopener"`), sempre visível, no computador e no celular.
 - **Link de divulgação (prévia do WhatsApp):** metatags `og:`/`twitter:` escritas no `index.html`, com imagem 1200 × 630 de endereço completo. Editáveis só na Área da Equipe em *Comunicação → Link de divulgação* (site `gameparty`, editado pela Comunicação da BK; tabela `equipe.divulgacao`). A rotina grava as mudanças no `index.html`.
