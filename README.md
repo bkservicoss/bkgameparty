@@ -36,12 +36,14 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 | Item | Detalhe |
 |---|---|
 | Endereço | https://bkservicoss.com.br/bkgameparty/ |
+| Página de apresentação | O endereço sem código de festa mostra a página do produto: logo, "Já tem um convite?" (código da festa), como funciona, as brincadeiras, para que festas e o botão **Falar no WhatsApp** (orçamento, sem preços) |
 | Link de uma festa | `https://bkservicoss.com.br/bkgameparty/?f=CODIGO` (sem código, o app pede o código da festa) |
 | Anfitriões | O mesmo link com `#papais` no final |
 | Equipe BK | O endereço com `#equipe` no final |
 | Tipos de festa | **Chá de Bebê** (primeiro caso; brincadeiras vindas do app do Chá da Ana Helena). Outros tipos entram depois |
 | Cadastro do convidado | Nome, sobrenome e telefone, por festa (sem e-mail e sem senha). O aparelho lembra o cadastro de cada festa |
 | Visual | Tela de entrada, painel da equipe, ícone e prévia na identidade do BK Game Party (seção 7); dentro da festa, o tema do tipo (Chá de Bebê = rosa da Ursinha) |
+| No site da BK | Cartão **BK Game Party** na seção Sistemas de bkservicoss.com.br (etiqueta "Em desenvolvimento" até o lançamento) |
 | Barra superior | Nome e data da festa, botão **Brincadeiras** e o link **BK Serviços ↗** (abre bkservicoss.com.br em nova aba) |
 | Prévia no WhatsApp | Metatags `og:`/`twitter:` no `index.html` com `previa.png` (1200 × 630), editáveis na Área da Equipe em *Comunicação → Link de divulgação* (site **BK Game Party**) e gravadas pela rotina *Prévia do WhatsApp* |
 

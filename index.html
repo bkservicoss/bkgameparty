@@ -151,21 +151,69 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 .entrada p{margin:8px auto 0;max-width:36ch;font-size:17px}
 .links-pe{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:18px;font-size:14px}
 .links-pe a{color:var(--vinho2)}
+.sec-t{font-family:Montserrat,system-ui,sans-serif;font-style:italic;font-weight:800;font-size:26px;color:#5B2E83;margin:34px 0 12px;text-align:center}
+.passos{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:12px}
+.passos li{counter-increment:p;position:relative;background:#fff;border:2px solid #F1E4CF;border-radius:20px;padding:16px 16px 16px 64px}
+.passos li::before{content:counter(p);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:#EF4B2C;color:#fff;font-weight:700;display:grid;place-items:center}
+.passos b,.jogos b{display:block;color:#5B2E83;font-size:18px}
+.passos span,.jogos span{display:block;font-size:15px;color:#4E3F5E;margin-top:2px}
+.jogos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jogos div{background:#fff;border-radius:20px;padding:14px;border:2px solid #F1E4CF;border-top:6px solid var(--c)}
+.jogos svg{width:46px;height:46px;display:block;margin-bottom:6px}
+.jogos b{font-size:16px;line-height:1.2}
+.jogos span{font-size:13.5px}
+@media (max-width:360px){.jogos{grid-template-columns:minmax(0,1fr)}}
+.para p{margin:0}.para p+p{margin-top:10px}.para b{color:#5B2E83}
+.cta{margin-top:30px;text-align:center;background:#5B2E83;color:#fff;border-radius:28px;padding:24px 18px}
+.cta h2{color:#fff!important;font-size:30px}
+.cta p{margin:8px auto 0;max-width:34ch;color:#EADCF5}
+.cta .btn{background:#EF4B2C;box-shadow:0 5px 0 #B8341C}
 </style>
 <section class="tela" id="v-festa">
   <div class="entrada">
     <svg role="img" aria-label="BK Game Party"><use href="#gpLogo"/></svg>
     <h1 class="script">Bora brincar?</h1>
-    <p>Brincadeiras de festa ao vivo, direto no celular de cada convidado. Digite o código que veio no convite.</p>
+    <p>Brincadeiras de festa ao vivo, direto no celular de cada convidado. Sem baixar aplicativo: é só abrir o link.</p>
     <div class="faixa-cor" aria-hidden="true"><i style="background:#EF4B2C"></i><i style="background:#F6C23A"></i><i style="background:#5DB7E5"></i><i style="background:#5B2E83"></i><i style="background:#9CC23A"></i><i style="background:#E47800"></i></div>
   </div>
   <form class="cartao" id="fFesta" novalidate>
+    <h2 class="sec-t" style="margin:0">Já tem um convite?</h2>
     <label for="fCodigo">Código da festa</label>
     <input id="fCodigo" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex.: cha-ana-helena" maxlength="40">
     <p class="erro" id="eFesta"></p>
     <button class="btn" id="bFesta">Entrar na festa</button>
   </form>
-  <div class="links-pe"><a href="#equipe">Equipe BK</a></div>
+
+  <h2 class="sec-t">Como funciona</h2>
+  <ol class="passos">
+    <li><b>A gente monta a sua festa</b><span>Nossa equipe cria a festa com o nome do homenageado, a data e as brincadeiras escolhidas, e libera o acesso dos anfitriões.</span></li>
+    <li><b>Os convidados entram pelo link</b><span>Cadastro em segundos, só com nome e telefone. Funciona em qualquer celular, sem instalar nada.</span></li>
+    <li><b>Vocês conduzem ao vivo</b><span>Pelo painel dos anfitriões, vocês liberam cada brincadeira na hora certa, sorteiam, soltam perguntas e conferem quem ganhou.</span></li>
+  </ol>
+
+  <h2 class="sec-t">As brincadeiras</h2>
+  <div class="jogos">
+    <div style="--c:#F6C23A"><svg><use href="#estrela"/></svg><b>Palpite do Nascimento</b><span>Caça-níquel para apostar na altura e no peso do bebê. Ganha quem cravar os dois.</span></div>
+    <div style="--c:#EF4B2C"><svg><use href="#coracao"/></svg><b>Mural de Recados</b><span>Cada convidado deixa um recado com carinho. Os anfitriões guardam todos de lembrança.</span></div>
+    <div style="--c:#5B2E83"><svg><use href="#balao"/></svg><b>Palavra Secreta</b><span>Cada um recebe uma palavra só sua. A cada sorteio, alguém sai. Vence a última palavra.</span></div>
+    <div style="--c:#5DB7E5"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="38" cy="60" r="32" fill="#2fbf63"/><circle cx="84" cy="60" r="32" fill="#e03a3a"/><text x="38" y="73" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">V</text><text x="84" y="73" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">F</text></svg><b>Verdadeiro ou Falso</b><span>Perguntas ao vivo sobre a família e curiosidades, com placar e pódio no celular de todos.</span></div>
+    <div style="--c:#9CC23A"><svg><use href="#mamadeira"/></svg><b>Mímica</b><span>Duplas, roleta de temas e 60 segundos. Só quem faz a mímica vê a palavra.</span></div>
+    <div style="--c:#E47800"><svg><use href="#batata"/></svg><b>Batata-Quente</b><span>A batata chega com uma prenda e esquenta sem parar. Fica quem sobrar.</span></div>
+  </div>
+  <p class="nota" style="text-align:center">Os anfitriões podem dar o nome que quiserem a cada brincadeira e escrever as próprias perguntas.</p>
+
+  <h2 class="sec-t">Para que festas</h2>
+  <div class="cartao para">
+    <p><b>Chá de bebê</b> já está pronto, com palavras, prendas e perguntas pensadas para o tema.</p>
+    <p><b>Aniversários, chás de panela, casamentos e confraternizações</b> estão a caminho. Fale com a gente para levar o BK Game Party para a sua festa.</p>
+  </div>
+
+  <div class="cta">
+    <h2 class="script">Quer na sua festa?</h2>
+    <p>Conte para a gente a data e o tipo de festa. Nossa equipe prepara tudo e passa um orçamento.</p>
+    <a class="btn" href="https://wa.me/5527998075772?text=Ol%C3%A1%2C%20equipe%20BK!%20Quero%20o%20BK%20Game%20Party%20na%20minha%20festa." target="_blank" rel="noopener" style="text-decoration:none">Falar no WhatsApp</a>
+  </div>
+  <div class="links-pe"><a href="https://bkservicoss.com.br/" target="_blank" rel="noopener">Conheça a BK Serviços &amp; Sistemas ↗</a><a href="#equipe">Equipe BK</a></div>
 </section>
 
 <!-- EQUIPE BK: festas e acessos dos anfitriões -->
