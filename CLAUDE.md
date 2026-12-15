@@ -50,6 +50,7 @@ Projeto privado da BK Serviços & Sistemas.
 - Cores: Coral `#EF4B2C` (botões e destaques), Roxo `#5B2E83` (títulos e texto forte), Amarelo `#F6C23A`, Azul `#5DB7E5`, Verde `#9CC23A`, Laranja BK `#E47800`, fundo Creme `#FFF8EE`. Títulos em Montserrat ExtraBold Itálico (a fonte da marca BK); texto em Fredoka no app.
 - O desenho é original: inspirado nas referências do dono (confete, balões, gente comemorando), sem copiar nenhuma.
 - Festa de Chá de Bebê: tema rosa da Ursinha (Fredoka e Dancing Script), igual ao app do Chá da Ana Helena.
+- **Barra superior na página do produto e no painel da equipe igual à do site da BK Serviços:** faixa grafite translúcida fixa no topo, símbolo, nome **BK GAME PARTY** em Montserrat ExtraBold Itálico nas cores do logo (BK e PARTY em lilás `#C9A6F2`, GAME em coral) e o botão "BK Serviços ↗" em pílula âmbar. Dentro de uma festa a barra mostra o nome e a data da festa no tema dela.
 - **Barra superior com o link "BK Serviços ↗"** para `https://bkservicoss.com.br/` em nova aba (`target="_blank" rel="noopener"`), sempre visível, no computador e no celular.
 - **Link de divulgação (prévia do WhatsApp):** metatags `og:`/`twitter:` escritas no `index.html`, com imagem 1200 × 630 de endereço completo. Editáveis só na Área da Equipe em *Comunicação → Link de divulgação* (site `gameparty`, editado pela Comunicação da BK; tabela `equipe.divulgacao`). A rotina grava as mudanças no `index.html`.
 

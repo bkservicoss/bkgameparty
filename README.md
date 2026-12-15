@@ -44,7 +44,7 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 | Cadastro do convidado | Nome, sobrenome e telefone, por festa (sem e-mail e sem senha). O aparelho lembra o cadastro de cada festa |
 | Visual | Tela de entrada, painel da equipe, ícone e prévia na identidade do BK Game Party (seção 7); dentro da festa, o tema do tipo (Chá de Bebê = rosa da Ursinha) |
 | No site da BK | Cartão **BK Game Party** na seção Sistemas de bkservicoss.com.br (etiqueta "Em desenvolvimento" até o lançamento) |
-| Barra superior | Nome e data da festa, botão **Brincadeiras** e o link **BK Serviços ↗** (abre bkservicoss.com.br em nova aba) |
+| Barra superior | Na página do produto e no painel da equipe, igual à do site da BK Serviços: faixa grafite fixa, símbolo, **BK GAME PARTY** nas cores do logo e o botão **BK Serviços ↗** em pílula âmbar (abre bkservicoss.com.br em nova aba). Dentro de uma festa: nome e data da festa e o botão **Brincadeiras** |
 | Prévia no WhatsApp | Metatags `og:`/`twitter:` no `index.html` com `previa.png` (1200 × 630), editáveis na Área da Equipe em *Comunicação → Link de divulgação* (site **BK Game Party**) e gravadas pela rotina *Prévia do WhatsApp* |
 
 ## 2. Como funciona uma festa
