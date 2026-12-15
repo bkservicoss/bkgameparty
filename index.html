@@ -246,7 +246,9 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
 .lp-verso li::before{content:counter(r);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
 .lp-flip.virado .lp-flip-in{transform:rotateY(180deg)}
 @media (hover:hover){.lp-flip:hover .lp-flip-in,.lp-flip:focus-visible .lp-flip-in{transform:rotateY(180deg)}}
-@media (hover:none){.lp-dica{font-size:0}.lp-dica::after{content:"Toque para ver as regras ↻";font-size:13px}}
+@media (hover:none){.lp-frente .lp-dica{font-size:0}.lp-frente .lp-dica::after{content:"Toque para ver as regras ↻";font-size:13px}}
+@media (hover:hover){.lp-volta{display:none}}
+.lp-verso .lp-volta{color:#A0899E;font-size:13px;letter-spacing:0;text-transform:none;filter:none;font-weight:500}
 @media (prefers-reduced-motion:reduce){.lp-flip-in{transition:none;transform:none!important}.lp-verso{transform:none;opacity:0;transition:opacity .2s}.lp-flip:hover .lp-verso,.lp-flip:focus-visible .lp-verso,.lp-flip.virado .lp-verso{opacity:1}}
 /* diferenciais e tipos */
 .lp-tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:30px}
@@ -408,6 +410,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
             <div class="lp-face lp-verso">
               <b>Palpite do Nascimento</b><small>Como funciona</small>
               <ol><li>Digite a altura (cm) e o peso (kg) que você acha que o bebê vai ter.</li><li>Confirme e gire a máquina. Cada pessoa aposta uma vez só.</li><li>Quando o bebê nascer, os anfitriões conferem as apostas.</li><li>Ganha quem acertar a altura e o peso exatos, os dois juntos.</li></ol>
+              <small class="lp-dica lp-volta">↻ Toque para ver a tela do jogo</small>
             </div>
           </div>
         </div>
@@ -420,6 +423,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
             <div class="lp-face lp-verso">
               <b>Mural de Recados</b><small>Como funciona</small>
               <ol><li>Escreva até 500 caracteres em cada recado.</li><li>Dá para voltar e editar quando quiser.</li><li>Os anfitriões recebem todos os recados num lugar só.</li><li>Depois da festa, é só copiar e guardar de lembrança.</li></ol>
+              <small class="lp-dica lp-volta">↻ Toque para ver a tela do jogo</small>
             </div>
           </div>
         </div>
@@ -432,6 +436,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
             <div class="lp-face lp-verso">
               <b>Palavra Secreta</b><small>Como funciona</small>
               <ol><li>Ao entrar, você recebe uma palavra secreta. Ninguém mais tem a mesma.</li><li>Os anfitriões sorteiam as palavras, uma de cada vez, e todos veem na hora.</li><li>Verde: não foi a sua, você continua. Vermelho: saiu a sua, você está fora.</li><li>Ganha quem tiver a última palavra que não foi sorteada.</li></ol>
+              <small class="lp-dica lp-volta">↻ Toque para ver a tela do jogo</small>
             </div>
           </div>
         </div>
@@ -444,6 +449,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
             <div class="lp-face lp-verso">
               <b>Verdadeiro ou Falso</b><small>Como funciona</small>
               <ol><li>Os anfitriões leem a afirmação em voz alta.</li><li>Toque em Verdadeiro ou Falso; dá para trocar enquanto a pergunta estiver aberta.</li><li>Quando a resposta sai, a escolha trava e aparece se você acertou.</li><li>Vence quem acertar mais. No empate, vale a maior sequência de acertos.</li></ol>
+              <small class="lp-dica lp-volta">↻ Toque para ver a tela do jogo</small>
             </div>
           </div>
         </div>
@@ -456,6 +462,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
             <div class="lp-face lp-verso">
               <b>Mímica</b><small>Como funciona</small>
               <ol><li>Os anfitriões chamam uma dupla e escolhem quem faz a mímica.</li><li>Quem faz a mímica gira a roleta de temas no próprio celular.</li><li>Em 60 segundos, só o celular dela mostra a palavra. Nada de falar!</li><li>O parceiro adivinha, os anfitriões marcam Acertou ou Pulou. Vence a dupla com mais acertos.</li></ol>
+              <small class="lp-dica lp-volta">↻ Toque para ver a tela do jogo</small>
             </div>
           </div>
         </div>
@@ -468,6 +475,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
             <div class="lp-face lp-verso">
               <b>Batata-Quente</b><small>Como funciona</small>
               <ol><li>Toque em Participar antes da primeira rodada.</li><li>A batata cai com alguém sorteado, junto com uma prenda.</li><li>Cumpriu? A batata segue para outra pessoa. Não cumpriu? Está fora.</li><li>Quando ela estoura, quem estiver com ela sai. Ganha quem sobrar por último.</li></ol>
+              <small class="lp-dica lp-volta">↻ Toque para ver a tela do jogo</small>
             </div>
           </div>
         </div>
