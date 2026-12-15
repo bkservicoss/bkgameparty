@@ -36,7 +36,7 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 | Item | Detalhe |
 |---|---|
 | Endereço | https://bkservicoss.com.br/bkgameparty/ |
-| Página de apresentação | O endereço sem código de festa mostra a página do produto, em layout de seções que alternam roxo-escuro e claro (inspirado na estrutura do festafacil.net, com textos e marca próprios): herói com celular de demonstração, "Já tem um convite?" (código da festa), jornada em 4 passos com celulares mostrando o app, painel dos anfitriões, "Algumas das nossas dinâmicas" (mais jogos virão), diferenciais, tipos de festa, perguntas frequentes e chamada final para o **WhatsApp** (orçamento, sem preços). Em tela larga ocupa a largura toda (`body.vitrine`) |
+| Página de apresentação | O endereço sem código de festa mostra a página do produto, em layout de seções que alternam roxo-escuro e claro (inspirado na estrutura do festafacil.net, com textos e marca próprios): herói com celular de demonstração, "Já tem um convite?" (código da festa), jornada em 4 passos com celulares mostrando o app, painel dos anfitriões, "Algumas das nossas dinâmicas" (cartões com a tela real de cada jogo, em `img/jogos/`, que viram ao passar o mouse, ou ao tocar no celular, e mostram as regras; mais jogos virão), "Para todo tipo de festa" (os jogos são a base e a equipe adapta perguntas, palavras e prendas ao tema), diferenciais, tipos de festa, perguntas frequentes e chamada final para o **WhatsApp** (orçamento, sem preços). Em tela larga ocupa a largura toda (`body.vitrine`) |
 | Link de uma festa | `https://bkservicoss.com.br/bkgameparty/?f=CODIGO` (sem código, o app pede o código da festa) |
 | Anfitriões | O mesmo link com `#papais` no final |
 | Equipe BK | O endereço com `#equipe` no final |
@@ -185,6 +185,7 @@ bkgameparty/
 ├── previa.png                  # prévia do link (1200 × 630)
 ├── icone.png                   # ícone do app (512 × 512)
 ├── marca/                      # logo.svg, logo.png, simbolo.svg e gerar.py (identidade visual)
+├── img/jogos/                  # telas dos jogos para a página do produto (capturas com dados de exemplo)
 ├── supabase/
 │   ├── 001_tabelas.sql         # tabelas gp_*
 │   ├── 002_modelos.sql         # conteúdo do modelo Chá de Bebê
