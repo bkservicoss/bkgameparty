@@ -257,8 +257,11 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
 .lp-tres div{padding:20px;border-radius:22px;background:#FFF8EE;border:1px solid #F3E6D2}
 .lp-tres b{display:block;font:800 18px Montserrat,system-ui,sans-serif;color:#5B2E83}
 .lp-tres span{color:#4E3F5E;font-size:15px}
-.lp-tipos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
-.lp-tipos span{padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid #E6D6FB;font-weight:600;color:#5B2E83}
+.lp-tipos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 0;text-align:left}
+.lp-tipos figure{margin:0;border-radius:18px;overflow:hidden;background:#fff;border:1.5px solid #E6D6FB;box-shadow:0 8px 20px rgba(91,46,131,.08)}
+.lp-tipos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#F3EAFE}
+.lp-tipos figcaption{padding:10px 14px;font-weight:700;color:#5B2E83}
+@media (max-width:760px){.lp-tipos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 /* perguntas */
 .lp-faq{max-width:760px;margin:26px auto 0}
 .lp-faq details{background:#fff;border:1px solid #EFE3F7;border-radius:18px;padding:4px 18px;margin-top:10px}
@@ -499,7 +502,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
       <div class="lp-centro" style="margin-top:40px">
         <h3 class="lp-t" style="font-size:24px;color:#2B1840">Para todo tipo de festa</h3>
         <p class="lp-lead">Os jogos são a base: a nossa equipe adapta as perguntas, as palavras e as prendas ao tema de cada festa.</p>
-        <div class="lp-tipos"><span>Aniversário</span><span>Chá de bebê</span><span>Chá revelação</span><span>Chá de panela</span><span>Casamento</span><span>15 anos</span><span>Formatura</span><span>Confraternização</span></div>
+        <div class="lp-tipos"><figure><img data-foto="tipo-aniversario" src="img/tipos/aniversario.webp" alt="Aniversário" loading="lazy" width="800" height="600"><figcaption>Aniversário</figcaption></figure><figure><img data-foto="tipo-cha-de-bebe" src="img/tipos/cha-de-bebe.webp" alt="Chá de bebê" loading="lazy" width="800" height="600"><figcaption>Chá de bebê</figcaption></figure><figure><img data-foto="tipo-cha-revelacao" src="img/tipos/cha-revelacao.webp" alt="Chá revelação" loading="lazy" width="800" height="600"><figcaption>Chá revelação</figcaption></figure><figure><img data-foto="tipo-cha-de-panela" src="img/tipos/cha-de-panela.webp" alt="Chá de panela" loading="lazy" width="800" height="600"><figcaption>Chá de panela</figcaption></figure><figure><img data-foto="tipo-casamento" src="img/tipos/casamento.webp" alt="Casamento" loading="lazy" width="800" height="600"><figcaption>Casamento</figcaption></figure><figure><img data-foto="tipo-15-anos" src="img/tipos/15-anos.webp" alt="15 anos" loading="lazy" width="800" height="600"><figcaption>15 anos</figcaption></figure><figure><img data-foto="tipo-formatura" src="img/tipos/formatura.webp" alt="Formatura" loading="lazy" width="800" height="600"><figcaption>Formatura</figcaption></figure><figure><img data-foto="tipo-confraternizacao" src="img/tipos/confraternizacao.webp" alt="Confraternização" loading="lazy" width="800" height="600"><figcaption>Confraternização</figcaption></figure></div>
       </div>
     </div>
   </div>
@@ -543,6 +546,16 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
 .anf{display:flex;align-items:center;gap:10px;padding:8px 0}
 .anf div{flex:1}.anf b{display:block}.anf.off b{text-decoration:line-through;color:#8A8178}
 .form-eq{margin-top:12px;padding:14px;border-radius:16px;background:#FBF8F3;border:1px solid #E8DDCD}
+.eq-abas{display:flex;gap:8px;margin:14px 0 4px}
+.eq-abas button{min-height:42px;padding:0 18px;border-radius:999px;border:2px solid #5B2E83;background:#fff;color:#5B2E83;font:inherit;font-weight:700;cursor:pointer}
+.eq-abas button.on{background:#5B2E83;color:#fff}
+.dz-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.dz-item{border:1px solid #E8DDCD;border-radius:16px;overflow:hidden;background:#fff}
+.dz-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#F3EAFE}
+.dz-item div{padding:10px 12px}
+.dz-item b{display:block;font-size:15px}
+.dz-item small{display:block;color:#7a6a8a;margin:2px 0 8px}
+.dz-item .chip{min-height:38px;font-size:14px;margin:0 6px 6px 0}
 .form-eq select{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:14px;border:2px solid #E8DDCD;background:#fff;color:var(--tinta)}
 </style>
 <section class="tela" id="v-equipe">
@@ -554,6 +567,15 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
     <button class="btn sec" id="bEqTentar">Já entrei, tentar de novo</button>
   </div>
   <div id="eqPainel" hidden>
+    <div class="eq-abas" role="tablist"><button type="button" class="on" data-aba="festas" role="tab" aria-selected="true">Festas</button><button type="button" data-aba="designer" role="tab" aria-selected="false">Designer</button></div>
+    <div id="eqAbaDesigner" hidden>
+      <p style="margin:6px 0 0">Fotos da página do BK Game Party. Troque pelas fotos das festas reais que os clientes enviarem: a mudança aparece para todo mundo na hora.</p>
+      <p class="nota" style="margin:6px 0 0">Use fotos na horizontal (4:3). O painel reduz a foto para até 1600 px antes de enviar.</p>
+      <p class="ok" id="oDz"></p><p class="erro" id="eDz"></p>
+      <div class="dz-grade" id="dzGrade"></div>
+      <input type="file" id="dzArquivo" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+    <div id="eqAbaFestas">
     <button class="btn" id="bEqNova">+ Nova festa</button>
     <form class="cartao form-eq" id="fEqFesta" hidden novalidate>
       <h3 id="eqFestaT" style="color:var(--vinho2);font-size:20px">Nova festa</h3>
@@ -571,6 +593,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
     </form>
     <p class="ok" id="oEq"></p>
     <div class="cartao" style="margin-top:14px"><div id="eqLista"><p class="vazio">Carregando…</p></div></div>
+    </div>
   </div>
   <p class="erro" id="eEq"></p>
 </section>
@@ -2331,6 +2354,71 @@ $('eqLista').addEventListener('submit', async e => {
     $('oEq').textContent = 'Acesso salvo. Envie ao anfitrião o link dos anfitriões, o login e a senha.';
     await carregarEquipe();
   } catch (x) { err.textContent = x.message; }
+});
+
+// FOTOS DA PÁGINA: toda imagem com data-foto pode ser trocada no Designer do painel da equipe
+let fotosPagina = {};
+const fotoPadrao = img => img.dataset.padrao || (img.dataset.padrao = img.getAttribute('src'));
+function aplicarFotos() {
+  document.querySelectorAll('img[data-foto]').forEach(img => { const p = fotoPadrao(img); img.src = fotosPagina[img.dataset.foto] || p; });
+}
+async function carregarFotos() { try { const r = await rpc('gp_pagina_fotos'); if (r && typeof r === 'object') { fotosPagina = r; aplicarFotos(); } } catch {} }
+carregarFotos();
+
+// DESIGNER (equipe BK)
+let dzChave = null;
+function desenharDesigner() {
+  aplicarFotos();
+  $('dzGrade').innerHTML = [...document.querySelectorAll('img[data-foto]')].map(img => {
+    const k = img.dataset.foto, trocada = !!fotosPagina[k], nome = img.alt || k;
+    return '<div class="dz-item"><img src="' + esc(img.src) + '" alt=""><div><b>' + esc(nome) + '</b><small>' + (trocada ? 'Foto enviada pela equipe' : 'Imagem padrão') + '</small>' +
+      '<button class="chip" data-dz="trocar" data-k="' + esc(k) + '">Trocar foto</button>' + (trocada ? '<button class="chip" data-dz="padrao" data-k="' + esc(k) + '">Voltar ao padrão</button>' : '') + '</div></div>';
+  }).join('');
+}
+document.querySelector('.eq-abas').addEventListener('click', e => {
+  const b = e.target.closest('[data-aba]'); if (!b) return;
+  document.querySelectorAll('.eq-abas [data-aba]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  $('eqAbaFestas').hidden = b.dataset.aba !== 'festas'; $('eqAbaDesigner').hidden = b.dataset.aba !== 'designer';
+  if (b.dataset.aba === 'designer') { $('oDz').textContent = ''; $('eDz').textContent = ''; desenharDesigner(); carregarFotos().then(desenharDesigner); }
+});
+async function salvarFoto(chave, url) {
+  const r = await rpcEq('gp_equipe_foto', {p_chave: chave, p_url: url});
+  if (!r) throw new Error('Sua sessão da Área da Equipe expirou. Abra a Área da Equipe e volte aqui.');
+  if (!r.ok) throw new Error(r.erro);
+  if (url) fotosPagina[chave] = url; else delete fotosPagina[chave];
+  desenharDesigner();
+}
+function reduzir(arq) {
+  return new Promise((ok, falha) => {
+    const img = new Image(), u = URL.createObjectURL(arq);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => b ? ok(b) : falha(new Error('Não deu para ler a foto.')), 'image/webp', .85);
+    };
+    img.onerror = () => falha(new Error('Arquivo de imagem inválido.')); img.src = u;
+  });
+}
+$('dzGrade').addEventListener('click', async e => {
+  const b = e.target.closest('[data-dz]'); if (!b) return;
+  $('oDz').textContent = ''; $('eDz').textContent = '';
+  if (b.dataset.dz === 'trocar') { dzChave = b.dataset.k; $('dzArquivo').value = ''; $('dzArquivo').click(); return; }
+  b.disabled = true;
+  try { await salvarFoto(b.dataset.k, null); $('oDz').textContent = 'Imagem padrão de volta na página.'; } catch (x) { $('eDz').textContent = x.message; b.disabled = false; }
+});
+$('dzArquivo').addEventListener('change', async () => {
+  const arq = $('dzArquivo').files[0], chave = dzChave; if (!arq || !chave) return;
+  $('oDz').textContent = 'Enviando a foto…'; $('eDz').textContent = '';
+  try {
+    if (arq.size > 25e6) throw new Error('A foto passa de 25 MB. Escolha uma menor.');
+    const tk = tokenEquipe(); if (!tk) throw new Error('Sua sessão da Área da Equipe expirou. Abra a Área da Equipe e volte aqui.');
+    const blob = await reduzir(arq), caminho = 'gameparty/' + chave + '-' + Date.now() + '.webp';
+    const r = await fetch(SB + '/storage/v1/object/equipe-site/' + caminho, {method: 'POST', headers: {apikey: KEY, Authorization: 'Bearer ' + tk, 'Content-Type': 'image/webp', 'cache-control': '31536000'}, body: blob});
+    if (!r.ok) throw new Error(r.status === 403 || r.status === 400 ? 'Sem permissão para enviar fotos (precisa do módulo BK na Área da Equipe).' : 'Falha ao enviar (' + r.status + '). Tente de novo.');
+    await salvarFoto(chave, SB + '/storage/v1/object/public/equipe-site/' + caminho);
+    $('oDz').textContent = 'Foto trocada. Já está no ar na página.';
+  } catch (x) { $('oDz').textContent = ''; $('eDz').textContent = x.message; }
 });
 
 // ENTRADA: código da festa

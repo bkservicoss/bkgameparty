@@ -36,10 +36,10 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 | Item | Detalhe |
 |---|---|
 | Endereço | https://bkservicoss.com.br/bkgameparty/ |
-| Página de apresentação | O endereço sem código de festa mostra a página do produto, em layout de seções que alternam roxo-escuro e claro (inspirado na estrutura do festafacil.net, com textos e marca próprios): herói com celular de demonstração, "Já tem um convite?" (código da festa), jornada em 4 passos com celulares mostrando o app, painel dos anfitriões, "Algumas das nossas dinâmicas" (cartões com a tela real de cada jogo, em `img/jogos/`, cada uma numa festa de exemplo diferente (chá revelação, chá de bebê, aniversário, casamento, confraternização e 15 anos), que viram ao passar o mouse, ou ao tocar no celular, e mostram as regras; mais jogos virão), "Para todo tipo de festa" (os jogos são a base e a equipe adapta perguntas, palavras e prendas ao tema), diferenciais, tipos de festa, perguntas frequentes e chamada final para o **WhatsApp** (orçamento, sem preços). Em tela larga ocupa a largura toda (`body.vitrine`) |
+| Página de apresentação | O endereço sem código de festa mostra a página do produto, em layout de seções que alternam roxo-escuro e claro (inspirado na estrutura do festafacil.net, com textos e marca próprios): herói com celular de demonstração, "Já tem um convite?" (código da festa), jornada em 4 passos com celulares mostrando o app, painel dos anfitriões, "Algumas das nossas dinâmicas" (cartões com a tela real de cada jogo, em `img/jogos/`, cada uma numa festa de exemplo diferente (chá revelação, chá de bebê, aniversário, casamento, confraternização e 15 anos), que viram ao passar o mouse, ou ao tocar no celular, e mostram as regras; mais jogos virão), "Para todo tipo de festa" (os jogos são a base e a equipe adapta perguntas, palavras e prendas ao tema; oito cartões com imagem: aniversário, chá de bebê, chá revelação, chá de panela, casamento, 15 anos, formatura e confraternização, com ilustrações provisórias em `img/tipos/` que a equipe troca pelas fotos das festas reais no **Designer**), diferenciais, perguntas frequentes e chamada final para o **WhatsApp** (orçamento, sem preços). Em tela larga ocupa a largura toda (`body.vitrine`) |
 | Link de uma festa | `https://bkservicoss.com.br/bkgameparty/?f=CODIGO` (sem código, o app pede o código da festa) |
 | Anfitriões | O mesmo link com `#papais` no final |
-| Equipe BK | O endereço com `#equipe` no final |
+| Equipe BK | O endereço com `#equipe` no final (abas **Festas** e **Designer**) |
 | Tipos de festa | **Chá de Bebê** (primeiro caso; brincadeiras vindas do app do Chá da Ana Helena). Outros tipos entram depois |
 | Cadastro do convidado | Nome, sobrenome e telefone, por festa (sem e-mail e sem senha). O aparelho lembra o cadastro de cada festa |
 | Visual | Tela de entrada, painel da equipe, ícone e prévia na identidade do BK Game Party (seção 7); dentro da festa, o tema do tipo (Chá de Bebê = rosa da Ursinha) |
@@ -92,7 +92,7 @@ Acesso pelo link **Área dos Papais** no rodapé da festa ou pelo link com `#pap
 
 ## 5. Painel da equipe BK
 
-Fica no próprio app, em `#equipe`. Usa a sessão da **Área da Equipe** da BK: é preciso ter entrado na Área da Equipe (bkservicoss.com.br/equipe/) no mesmo navegador. Só abre para quem tem permissão em **Módulos** da BK (`equipe.pode('modulos','bk')`) e, para quem usa autenticador, com o código de 2FA confirmado.
+Fica no próprio app, em `#equipe`, com duas abas: **Festas** (criar festas e liberar anfitriões) e **Designer** (trocar as fotos da página do produto). Usa a sessão da **Área da Equipe** da BK: é preciso ter entrado na Área da Equipe (bkservicoss.com.br/equipe/) no mesmo navegador. Só abre para quem tem permissão em **Módulos** da BK (`equipe.pode('modulos','bk')`) e, para quem usa autenticador, com o código de 2FA confirmado.
 
 | Função | Como |
 |---|---|
@@ -186,12 +186,14 @@ bkgameparty/
 ├── icone.png                   # ícone do app (512 × 512)
 ├── marca/                      # logo.svg, logo.png, simbolo.svg e gerar.py (identidade visual)
 ├── img/jogos/                  # telas dos jogos para a página do produto (capturas com dados de exemplo)
+├── img/tipos/                  # ilustrações provisórias dos tipos de festa (trocadas no Designer)
 ├── supabase/
 │   ├── 001_tabelas.sql         # tabelas gp_*
 │   ├── 002_modelos.sql         # conteúdo do modelo Chá de Bebê
 │   ├── 003_funcoes.sql         # funções gp_* e permissões
 │   ├── 004_divulgacao.sql      # linha da prévia na Área da Equipe
-│   └── 005_nomes_genericos.sql # nomes dos jogos pela função
+│   ├── 005_nomes_genericos.sql # nomes dos jogos pela função
+│   └── 006_fotos_pagina.sql    # fotos da página trocadas no Designer
 ├── .github/
 │   ├── divulgacao.py           # cópia igual de ferramentas/divulgacao.py do site da BK
 │   └── workflows/divulgacao.yml # rotina Prévia do WhatsApp
@@ -211,6 +213,10 @@ bkgameparty/
 | Dados dos convidados | Telefones só aparecem para os anfitriões da própria festa |
 | Acesso às tabelas | Bloqueado; só as funções respondem, sempre dentro da festa certa |
 
+### Designer (fotos da página)
+
+Em `#equipe` → **Designer** aparecem todas as imagens da página marcadas com `data-foto` (hoje, os oito tipos de festa). **Trocar foto** reduz a imagem para até 1600 px, envia para o bucket `equipe-site` (pasta `gameparty/`) e grava o endereço na tabela `gp_pagina_fotos` (`equipe.gp_equipe_foto`). A página lê as fotos com `equipe.gp_pagina_fotos()` ao abrir; sem foto trocada, usa a imagem padrão do repositório. **Voltar ao padrão** devolve a ilustração original. Só quem tem o módulo BK na Área da Equipe consegue enviar.
+
 ## 12. Pendências
 
 - [x] Criar o repositório e copiar as brincadeiras do Chá da Ana Helena
@@ -224,5 +230,6 @@ bkgameparty/
 - [ ] Mímica: o tema "Menina" vem do modelo do Chá da Ana Helena; para chá de menino, criar o tema "Menino"
 - [x] Identidade visual do BK Game Party (logo, cores, ícone e prévia)
 - [ ] Próximos tipos de festa (aniversário, casamento…)
+- [ ] Trocar as ilustrações de "Para todo tipo de festa" pelas fotos das festas reais (`#equipe` → **Designer**)
 
 <p align="center"><sub>Projeto privado · BK Serviços &amp; Sistemas</sub></p>
