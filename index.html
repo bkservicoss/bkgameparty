@@ -109,18 +109,14 @@ button,input{font:inherit}
 body.marca{--rosa:#FFF8EE;--rosa2:#FFF8EE;--rosa3:#F6C23A;--vinho:#5B2E83;--vinho2:#3B1A5C;--tinta:#2B1840;--branco:#fff;--ouro:#F6C23A;
   background-color:#FFF8EE;background-image:none}
 body.marca .topo b,body.marca .script{font-family:Montserrat,system-ui,sans-serif;font-style:italic;font-weight:800;color:var(--vinho)}
-/* barra superior igual à do site da BK Serviços: faixa grafite fixa, símbolo, nome e pílula âmbar */
-body.marca .topo{position:sticky;top:0;z-index:20;max-width:none;padding:10px max(5vw,18px);background:rgba(26,26,26,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-body.marca .topo>svg{width:40px;height:40px}
-body.marca .topo b{font:italic 800 21px/1 Montserrat,system-ui,sans-serif;letter-spacing:.01em;text-transform:uppercase}
-body.marca .topo b .n-bk,body.marca .topo b .n-party{color:#C9A6F2}
+/* barra superior clara; nome nas mesmas cores do logo (BK e PARTY roxo, GAME coral) */
+body.marca .topo b{font:italic 800 22px/1.05 Montserrat,system-ui,sans-serif;text-transform:uppercase}
+body.marca .topo b .n-bk,body.marca .topo b .n-party{color:#5B2E83}
 body.marca .topo b .n-game{color:#EF4B2C}
-body.marca .topo small{display:none}
-body.marca .topo .bk{min-height:38px;padding:0 14px;border:1px solid rgba(240,168,60,.55);color:#F0A83C;font:700 12px Montserrat,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .2s}
-body.marca .topo .bk:hover,body.marca .topo .bk:focus-visible{background:rgba(240,168,60,.14)}
-body.marca .topo .sair{color:#C9A6F2}
-body.marca.vitrine .topo{max-width:none}
-@media (max-width:480px){body.marca .topo{gap:8px}body.marca .topo>svg{width:34px;height:34px}body.marca .topo b{font-size:17px}body.marca .topo .bk{padding:0 10px;letter-spacing:.05em;font-size:11px}}
+body.marca .topo small{color:#6B5A80}
+body.marca .topo .bk{border-color:#EF4B2C;color:#C2361B}
+body.marca.vitrine .topo{max-width:1160px}
+@media (max-width:480px){body.marca .topo b{font-size:19px}}
 body.marca .btn{background:#EF4B2C;box-shadow:0 5px 0 #B8341C}
 body.marca .btn:active{box-shadow:0 2px 0 #B8341C}
 body.marca .btn.sec{background:#fff;color:#5B2E83;border-color:#5B2E83;box-shadow:none}
