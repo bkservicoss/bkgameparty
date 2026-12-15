@@ -234,6 +234,8 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
 .lp-flip-in{position:relative;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .lp-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;background:#fff;border:1px solid #EFE3F7;border-top:6px solid var(--c);box-shadow:0 10px 28px rgba(91,46,131,.09);padding:16px;display:flex;flex-direction:column;overflow:hidden}
 .lp-print{height:280px;border-radius:16px;overflow:hidden;background:#FBE7EE;flex:none}
+.lp-print{position:relative}
+.lp-tema{position:absolute;left:10px;bottom:10px;z-index:1;font-style:normal;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(43,24,64,.82);color:#fff}
 .lp-print img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .lp-frente b,.lp-verso b{display:block;font:800 20px Montserrat,system-ui,sans-serif;color:#2B1840;margin-top:12px}
 .lp-frente span{color:#4E3F5E;font-size:15px;margin-top:4px}
@@ -404,7 +406,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
         <div class="lp-flip" tabindex="0" style="--c:#F6C23A" aria-label="Palpite do Nascimento: toque ou passe o mouse para ver as regras">
           <div class="lp-flip-in">
             <div class="lp-face lp-frente">
-              <div class="lp-print"><img src="img/jogos/palpite.webp" alt="Tela do jogo Palpite do Nascimento no celular" loading="lazy" width="600" height="870"></div>
+              <div class="lp-print"><em class="lp-tema">Exemplo: Chá revelação</em><img src="img/jogos/palpite.webp" alt="Tela do jogo Palpite do Nascimento no celular" loading="lazy" width="600" height="870"></div>
               <b>Palpite do Nascimento</b><span>Cada convidado aposta na altura e no peso do bebê numa máquina de caça-níquel.</span><small class="lp-dica">Passe o mouse para ver as regras ↻</small>
             </div>
             <div class="lp-face lp-verso">
@@ -417,7 +419,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
         <div class="lp-flip" tabindex="0" style="--c:#EF4B2C" aria-label="Mural de Recados: toque ou passe o mouse para ver as regras">
           <div class="lp-flip-in">
             <div class="lp-face lp-frente">
-              <div class="lp-print"><img src="img/jogos/recados.webp" alt="Tela do jogo Mural de Recados no celular" loading="lazy" width="600" height="870"></div>
+              <div class="lp-print"><em class="lp-tema">Exemplo: Chá de bebê</em><img src="img/jogos/recados.webp" alt="Tela do jogo Mural de Recados no celular" loading="lazy" width="600" height="870"></div>
               <b>Mural de Recados</b><span>Um recado com carinho para o homenageado e outro para os anfitriões.</span><small class="lp-dica">Passe o mouse para ver as regras ↻</small>
             </div>
             <div class="lp-face lp-verso">
@@ -430,7 +432,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
         <div class="lp-flip" tabindex="0" style="--c:#5B2E83" aria-label="Palavra Secreta: toque ou passe o mouse para ver as regras">
           <div class="lp-flip-in">
             <div class="lp-face lp-frente">
-              <div class="lp-print"><img src="img/jogos/palavra.webp" alt="Tela do jogo Palavra Secreta no celular" loading="lazy" width="600" height="870"></div>
+              <div class="lp-print"><em class="lp-tema">Exemplo: Aniversário</em><img src="img/jogos/palavra.webp" alt="Tela do jogo Palavra Secreta no celular" loading="lazy" width="600" height="870"></div>
               <b>Palavra Secreta</b><span>Cada um recebe uma palavra só sua. A cada sorteio, alguém sai.</span><small class="lp-dica">Passe o mouse para ver as regras ↻</small>
             </div>
             <div class="lp-face lp-verso">
@@ -443,7 +445,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
         <div class="lp-flip" tabindex="0" style="--c:#5DB7E5" aria-label="Verdadeiro ou Falso: toque ou passe o mouse para ver as regras">
           <div class="lp-flip-in">
             <div class="lp-face lp-frente">
-              <div class="lp-print"><img src="img/jogos/vf.webp" alt="Tela do jogo Verdadeiro ou Falso no celular" loading="lazy" width="600" height="870"></div>
+              <div class="lp-print"><em class="lp-tema">Exemplo: Casamento</em><img src="img/jogos/vf.webp" alt="Tela do jogo Verdadeiro ou Falso no celular" loading="lazy" width="600" height="870"></div>
               <b>Verdadeiro ou Falso</b><span>Perguntas ao vivo sobre os homenageados e curiosidades, com placar.</span><small class="lp-dica">Passe o mouse para ver as regras ↻</small>
             </div>
             <div class="lp-face lp-verso">
@@ -456,7 +458,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
         <div class="lp-flip" tabindex="0" style="--c:#9CC23A" aria-label="Mímica: toque ou passe o mouse para ver as regras">
           <div class="lp-flip-in">
             <div class="lp-face lp-frente">
-              <div class="lp-print"><img src="img/jogos/mimica.webp" alt="Tela do jogo Mímica no celular" loading="lazy" width="600" height="870"></div>
+              <div class="lp-print"><em class="lp-tema">Exemplo: Confraternização</em><img src="img/jogos/mimica.webp" alt="Tela do jogo Mímica no celular" loading="lazy" width="600" height="870"></div>
               <b>Mímica</b><span>Duplas, roleta de temas e 60 segundos para adivinhar o máximo de palavras.</span><small class="lp-dica">Passe o mouse para ver as regras ↻</small>
             </div>
             <div class="lp-face lp-verso">
@@ -469,7 +471,7 @@ h2.lp-t{font-size:clamp(30px,6vw,44px)}
         <div class="lp-flip" tabindex="0" style="--c:#E47800" aria-label="Batata-Quente: toque ou passe o mouse para ver as regras">
           <div class="lp-flip-in">
             <div class="lp-face lp-frente">
-              <div class="lp-print"><img src="img/jogos/batata.webp" alt="Tela do jogo Batata-Quente no celular" loading="lazy" width="600" height="870"></div>
+              <div class="lp-print"><em class="lp-tema">Exemplo: 15 anos</em><img src="img/jogos/batata.webp" alt="Tela do jogo Batata-Quente no celular" loading="lazy" width="600" height="870"></div>
               <b>Batata-Quente</b><span>A batata chega com uma prenda e esquenta sem parar. Fica quem sobrar.</span><small class="lp-dica">Passe o mouse para ver as regras ↻</small>
             </div>
             <div class="lp-face lp-verso">
