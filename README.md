@@ -36,7 +36,7 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 | Item | Detalhe |
 |---|---|
 | Endereço | https://bkservicoss.com.br/bkgameparty/ |
-| Página de apresentação | O endereço sem código de festa mostra a página do produto: logo, "Já tem um convite?" (código da festa), como funciona, as brincadeiras, para que festas e o botão **Falar no WhatsApp** (orçamento, sem preços) |
+| Página de apresentação | O endereço sem código de festa mostra a página do produto, em layout de seções que alternam roxo-escuro e claro (inspirado na estrutura do festafacil.net, com textos e marca próprios): herói com celular de demonstração, "Já tem um convite?" (código da festa), jornada em 4 passos com celulares mostrando o app, painel dos anfitriões, as seis brincadeiras, diferenciais, tipos de festa, perguntas frequentes e chamada final para o **WhatsApp** (orçamento, sem preços). Em tela larga ocupa a largura toda (`body.vitrine`) |
 | Link de uma festa | `https://bkservicoss.com.br/bkgameparty/?f=CODIGO` (sem código, o app pede o código da festa) |
 | Anfitriões | O mesmo link com `#papais` no final |
 | Equipe BK | O endereço com `#equipe` no final |

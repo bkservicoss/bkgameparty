@@ -143,77 +143,289 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 
 <main>
 
-<!-- ENTRADA (sem festa escolhida) -->
+<!-- ENTRADA = PÁGINA DO PRODUTO (sem festa escolhida). Layout em seções que alternam roxo-escuro e claro. -->
 <style>
-.entrada{text-align:center;padding:10px 0 18px}
-.entrada svg{width:min(80vw,320px);height:auto;aspect-ratio:1}
-.entrada h1{font-size:clamp(30px,9vw,40px);margin-top:0;color:#EF4B2C!important}
-.entrada p{margin:8px auto 0;max-width:36ch;font-size:17px}
-.links-pe{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:18px;font-size:14px}
-.links-pe a{color:var(--vinho2)}
-.sec-t{font-family:Montserrat,system-ui,sans-serif;font-style:italic;font-weight:800;font-size:26px;color:#5B2E83;margin:34px 0 12px;text-align:center}
-.passos{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:12px}
-.passos li{counter-increment:p;position:relative;background:#fff;border:2px solid #F1E4CF;border-radius:20px;padding:16px 16px 16px 64px}
-.passos li::before{content:counter(p);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:#EF4B2C;color:#fff;font-weight:700;display:grid;place-items:center}
-.passos b,.jogos b{display:block;color:#5B2E83;font-size:18px}
-.passos span,.jogos span{display:block;font-size:15px;color:#4E3F5E;margin-top:2px}
-.jogos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.jogos div{background:#fff;border-radius:20px;padding:14px;border:2px solid #F1E4CF;border-top:6px solid var(--c)}
-.jogos svg{width:46px;height:46px;display:block;margin-bottom:6px}
-.jogos b{font-size:16px;line-height:1.2}
-.jogos span{font-size:13.5px}
-@media (max-width:360px){.jogos{grid-template-columns:minmax(0,1fr)}}
-.para p{margin:0}.para p+p{margin-top:10px}.para b{color:#5B2E83}
-.cta{margin-top:30px;text-align:center;background:#5B2E83;color:#fff;border-radius:28px;padding:24px 18px}
-.cta h2{color:#fff!important;font-size:30px}
-.cta p{margin:8px auto 0;max-width:34ch;color:#EADCF5}
-.cta .btn{background:#EF4B2C;box-shadow:0 5px 0 #B8341C}
+body.vitrine main{max-width:none;padding:0}
+body.vitrine .topo{max-width:1160px}
+.lp-w{max-width:1120px;margin:0 auto;padding:0 20px}
+.lp-esc{background:#2A1240;color:#fff;position:relative;overflow:hidden}
+.lp-esc::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 85% 10%,rgba(239,75,44,.28),transparent 70%),radial-gradient(500px 300px at 0% 100%,rgba(93,183,229,.18),transparent 70%);pointer-events:none}
+.lp-esc>*{position:relative}
+.lp-cla{background:linear-gradient(#F7F0FF,#fff)}
+.lp-sec{padding:64px 0}
+.lp-chapeu{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.lp-cla .lp-chapeu,.lp-branco .lp-chapeu{background:#F3EAFE;border-color:#E6D6FB;color:#5B2E83}
+.lp-t{font-family:Montserrat,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:14px 0 0;color:inherit}
+.lp-t em{font-style:italic;color:#F6C23A}
+.lp-cla .lp-t,.lp-branco .lp-t{color:#2B1840}.lp-cla .lp-t em,.lp-branco .lp-t em{color:#EF4B2C}
+h1.lp-t{font-size:clamp(38px,8.5vw,64px)}
+h2.lp-t{font-size:clamp(30px,6vw,44px)}
+.lp-lead{font-size:18px;line-height:1.55;margin:16px 0 0;max-width:34em;opacity:.92}
+.lp-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:16px;font:600 17px Fredoka,system-ui,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.lp-btn.p{background:#EF4B2C;color:#fff;box-shadow:0 6px 0 #B8341C}
+.lp-btn.s{background:#fff;color:#5B2E83}
+.lp-btn.o{border-color:rgba(255,255,255,.5);color:#fff}
+.lp-selos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;opacity:.85}
+.lp-selos span::before{content:"✓ ";color:#9CC23A;font-weight:700}
+.lp-heroi{padding:44px 0 120px}
+.lp-heroi .lp-w{display:grid;gap:30px;align-items:center}
+.lp-heroi-arte{position:relative;display:grid;place-items:center;min-height:360px}
+.lp-heroi-arte>svg{position:absolute;width:min(100%,430px);height:auto;aspect-ratio:1;opacity:.95}
+@media (min-width:900px){.lp-heroi .lp-w{grid-template-columns:1.1fr .9fr}}
+/* celular de demonstração */
+.lp-cel{width:224px;border-radius:36px;background:#17101F;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35);position:relative;z-index:1}
+.lp-cel::before{content:"";display:block;width:70px;height:6px;border-radius:9px;background:#3A2E46;margin:2px auto 8px}
+.lp-tela{background:#FFF7F9;border-radius:26px;padding:14px;color:#2B1840;min-height:330px;font-size:13px}
+.lp-tela b{display:block;font-size:15px;color:#5B2E83}
+.lp-tela small{display:block;color:#7B6A8C;font-size:11.5px}
+.lp-tela .lin{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #F1E2EA;border-radius:12px;padding:8px 10px;margin-top:8px}
+.lp-tela .sw2{width:30px;height:18px;border-radius:9px;background:#9CC23A;position:relative}.lp-tela .sw2::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.lp-tela .sw2.off{background:#D8CDE2}.lp-tela .sw2.off::after{right:auto;left:2px}
+.lp-tela .campo{background:#fff;border:1.5px solid #EBD9E4;border-radius:10px;padding:9px 10px;margin-top:8px;color:#A495B3}
+.lp-tela .bt{background:#EF4B2C;color:#fff;border-radius:12px;padding:10px;text-align:center;font-weight:600;margin-top:10px}
+.lp-tela .vf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.lp-tela .vf span{border-radius:14px;padding:16px 0;text-align:center;color:#fff;font-weight:700;font-size:12px;letter-spacing:.02em}
+.lp-tela .pod{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:16px;height:130px}
+.lp-tela .pod i{width:52px;border-radius:10px 10px 0 0;display:grid;place-items:start center;padding-top:6px;color:#fff;font-style:normal;font-weight:700}
+.lp-tela .slot{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.lp-tela .slot span{width:52px;height:64px;border-radius:12px;background:#fff;border:2px solid #F6C23A;display:grid;place-items:center;font-weight:700;font-size:18px;color:#5B2E83}
+/* código da festa */
+.lp-codigo{margin:-84px auto 0;max-width:620px;position:relative;z-index:2;padding:0 20px}
+.lp-codigo form{background:#fff;border-radius:24px;padding:22px;box-shadow:0 20px 50px rgba(43,24,64,.18);border:1px solid #EFE3D2}
+.lp-codigo h2{font:800 22px Montserrat,system-ui,sans-serif;font-style:italic;color:#5B2E83;margin:0}
+.lp-codigo .linha{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.lp-codigo input{flex:1 1 200px}
+.lp-codigo .btn{flex:0 0 auto;width:auto;margin:0;padding:0 22px}
+.lp-codigo .erro:empty{display:none}
+/* jornada */
+.lp-centro{text-align:center}.lp-centro .lp-lead{margin-left:auto;margin-right:auto}
+.lp-passo{display:grid;gap:26px;align-items:center;margin-top:56px}
+.lp-rot{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#EF4B2C}
+.lp-rot b{color:#5B2E83;margin-right:6px}
+.lp-passo h3{font:800 clamp(26px,5vw,34px)/1.12 Montserrat,system-ui,sans-serif;color:#2B1840;margin:8px 0 0}
+.lp-passo p{font-size:17px;color:#4E3F5E;margin:10px 0 0}
+.lp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lp-chips span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#F3EAFE;color:#5B2E83}
+.lp-palco{border-radius:32px;background:linear-gradient(135deg,#F3EAFE,#FFE9E4);display:grid;place-items:center;padding:34px 0}
+@media (min-width:900px){.lp-passo{grid-template-columns:1fr 1fr}.lp-passo.inv .lp-palco{order:-1}}
+/* anfitriões (escuro) */
+.lp-lista{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.lp-lista li{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.lp-lista b{display:block;font-size:17px}
+.lp-lista span{opacity:.82;font-size:15px}
+.lp-duas{display:grid;gap:30px;align-items:center}
+@media (min-width:900px){.lp-duas{grid-template-columns:1fr 1fr}}
+/* brincadeiras */
+.lp-jogos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:34px}
+.lp-jogo{background:#fff;border-radius:22px;padding:20px;border:1px solid #EFE3F7;box-shadow:0 8px 24px rgba(91,46,131,.07);border-top:6px solid var(--c)}
+.lp-jogo svg{width:48px;height:48px;display:block}
+.lp-jogo b{display:block;font:800 19px Montserrat,system-ui,sans-serif;color:#2B1840;margin-top:10px}
+.lp-jogo span{display:block;color:#4E3F5E;font-size:15px;margin-top:4px}
+/* diferenciais e tipos */
+.lp-tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:30px}
+.lp-tres div{padding:20px;border-radius:22px;background:#FFF8EE;border:1px solid #F3E6D2}
+.lp-tres b{display:block;font:800 18px Montserrat,system-ui,sans-serif;color:#5B2E83}
+.lp-tres span{color:#4E3F5E;font-size:15px}
+.lp-tipos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.lp-tipos span{padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid #E6D6FB;font-weight:600;color:#5B2E83}
+.lp-tipos span.ok{background:#5B2E83;color:#fff;border-color:#5B2E83}
+.lp-tipos small{font-weight:500;opacity:.8}
+/* perguntas */
+.lp-faq{max-width:760px;margin:26px auto 0}
+.lp-faq details{background:#fff;border:1px solid #EFE3F7;border-radius:18px;padding:4px 18px;margin-top:10px}
+.lp-faq summary{cursor:pointer;font-weight:600;font-size:17px;color:#2B1840;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.lp-faq summary::after{content:"+";color:#EF4B2C;font-weight:700;font-size:22px;line-height:1}
+.lp-faq details[open] summary::after{content:"–"}
+.lp-faq p{margin:0 0 16px;color:#4E3F5E}
+.lp-pe{text-align:center;padding:26px 20px 36px;font-size:14px;color:#6B5A80}
+.lp-pe a{color:#5B2E83;margin:0 8px}
+@media (prefers-reduced-motion:no-preference){.lp-cel{animation:flutua 5s ease-in-out infinite}}
+@keyframes flutua{50%{transform:translateY(-8px)}}
 </style>
 <section class="tela" id="v-festa">
-  <div class="entrada">
-    <svg role="img" aria-label="BK Game Party"><use href="#gpLogo"/></svg>
-    <h1 class="script">Bora brincar?</h1>
-    <p>Brincadeiras de festa ao vivo, direto no celular de cada convidado. Sem baixar aplicativo: é só abrir o link.</p>
-    <div class="faixa-cor" aria-hidden="true"><i style="background:#EF4B2C"></i><i style="background:#F6C23A"></i><i style="background:#5DB7E5"></i><i style="background:#5B2E83"></i><i style="background:#9CC23A"></i><i style="background:#E47800"></i></div>
-  </div>
-  <form class="cartao" id="fFesta" novalidate>
-    <h2 class="sec-t" style="margin:0">Já tem um convite?</h2>
-    <label for="fCodigo">Código da festa</label>
-    <input id="fCodigo" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex.: cha-ana-helena" maxlength="40">
-    <p class="erro" id="eFesta"></p>
-    <button class="btn" id="bFesta">Entrar na festa</button>
-  </form>
-
-  <h2 class="sec-t">Como funciona</h2>
-  <ol class="passos">
-    <li><b>A gente monta a sua festa</b><span>Nossa equipe cria a festa com o nome do homenageado, a data e as brincadeiras escolhidas, e libera o acesso dos anfitriões.</span></li>
-    <li><b>Os convidados entram pelo link</b><span>Cadastro em segundos, só com nome e telefone. Funciona em qualquer celular, sem instalar nada.</span></li>
-    <li><b>Vocês conduzem ao vivo</b><span>Pelo painel dos anfitriões, vocês liberam cada brincadeira na hora certa, sorteiam, soltam perguntas e conferem quem ganhou.</span></li>
-  </ol>
-
-  <h2 class="sec-t">As brincadeiras</h2>
-  <div class="jogos">
-    <div style="--c:#F6C23A"><svg><use href="#estrela"/></svg><b>Palpite do Nascimento</b><span>Caça-níquel para apostar na altura e no peso do bebê. Ganha quem cravar os dois.</span></div>
-    <div style="--c:#EF4B2C"><svg><use href="#coracao"/></svg><b>Mural de Recados</b><span>Cada convidado deixa um recado com carinho. Os anfitriões guardam todos de lembrança.</span></div>
-    <div style="--c:#5B2E83"><svg><use href="#balao"/></svg><b>Palavra Secreta</b><span>Cada um recebe uma palavra só sua. A cada sorteio, alguém sai. Vence a última palavra.</span></div>
-    <div style="--c:#5DB7E5"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="38" cy="60" r="32" fill="#2fbf63"/><circle cx="84" cy="60" r="32" fill="#e03a3a"/><text x="38" y="73" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">V</text><text x="84" y="73" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">F</text></svg><b>Verdadeiro ou Falso</b><span>Perguntas ao vivo sobre a família e curiosidades, com placar e pódio no celular de todos.</span></div>
-    <div style="--c:#9CC23A"><svg><use href="#mamadeira"/></svg><b>Mímica</b><span>Duplas, roleta de temas e 60 segundos. Só quem faz a mímica vê a palavra.</span></div>
-    <div style="--c:#E47800"><svg><use href="#batata"/></svg><b>Batata-Quente</b><span>A batata chega com uma prenda e esquenta sem parar. Fica quem sobrar.</span></div>
-  </div>
-  <p class="nota" style="text-align:center">Os anfitriões podem dar o nome que quiserem a cada brincadeira e escrever as próprias perguntas.</p>
-
-  <h2 class="sec-t">Para que festas</h2>
-  <div class="cartao para">
-    <p><b>Chá de bebê</b> já está pronto, com palavras, prendas e perguntas pensadas para o tema.</p>
-    <p><b>Aniversários, chás de panela, casamentos e confraternizações</b> estão a caminho. Fale com a gente para levar o BK Game Party para a sua festa.</p>
+  <div class="lp-esc lp-heroi">
+    <div class="lp-w">
+      <div>
+        <span class="lp-chapeu">🎉 Do cadastro ao pódio, num link só</span>
+        <h1 class="lp-t">A festa que todo mundo joga, <em>e ninguém esquece</em></h1>
+        <p class="lp-lead">Brincadeiras ao vivo no celular de cada convidado, sem baixar aplicativo. Nossa equipe monta a festa e vocês conduzem tudo pelo painel dos anfitriões.</p>
+        <div class="lp-acoes">
+          <a class="lp-btn p" href="https://wa.me/5527998075772?text=Ol%C3%A1%2C%20equipe%20BK!%20Quero%20o%20BK%20Game%20Party%20na%20minha%20festa." target="_blank" rel="noopener">Quero na minha festa</a>
+          <a class="lp-btn o" href="#codigo-festa" id="lnkCodigo">Já tenho um convite</a>
+        </div>
+        <div class="lp-selos"><span>Sem baixar aplicativo</span><span>Qualquer celular</span><span>Jogos ao vivo</span></div>
+      </div>
+      <div class="lp-heroi-arte">
+        <svg aria-hidden="true"><use href="#gp"/></svg>
+        <div class="lp-cel" aria-hidden="true"><div class="lp-tela">
+          <small>Pergunta 4 de 20</small>
+          <b>A mamãe descobriu a gravidez com um teste de farmácia.</b>
+          <div class="vf"><span style="background:#2fbf63">VERDADEIRO</span><span style="background:#e03a3a">FALSO</span></div>
+          <div class="lin"><span>Você está em</span><b style="font-size:13px;color:#EF4B2C">2º lugar</b></div>
+          <div class="lin"><span>Acertos</span><b style="font-size:13px">3 de 3</b></div>
+        </div></div>
+      </div>
+    </div>
   </div>
 
-  <div class="cta">
-    <h2 class="script">Quer na sua festa?</h2>
-    <p>Conte para a gente a data e o tipo de festa. Nossa equipe prepara tudo e passa um orçamento.</p>
-    <a class="btn" href="https://wa.me/5527998075772?text=Ol%C3%A1%2C%20equipe%20BK!%20Quero%20o%20BK%20Game%20Party%20na%20minha%20festa." target="_blank" rel="noopener" style="text-decoration:none">Falar no WhatsApp</a>
+  <div class="lp-codigo" id="codigo-festa">
+    <form id="fFesta" novalidate>
+      <h2>Já tem um convite?</h2>
+      <label for="fCodigo">Código da festa</label>
+      <div class="linha">
+        <input id="fCodigo" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex.: cha-ana-helena" maxlength="40">
+        <button class="btn" id="bFesta">Entrar na festa</button>
+      </div>
+      <p class="erro" id="eFesta"></p>
+    </form>
   </div>
-  <div class="links-pe"><a href="https://bkservicoss.com.br/" target="_blank" rel="noopener">Conheça a BK Serviços &amp; Sistemas ↗</a><a href="#equipe">Equipe BK</a></div>
+
+  <div class="lp-sec lp-branco">
+    <div class="lp-w">
+      <div class="lp-centro">
+        <span class="lp-chapeu">Como funciona</span>
+        <h2 class="lp-t">Da chegada ao pódio, <em>passo a passo</em></h2>
+        <p class="lp-lead">Uma festa com o BK Game Party acontece em quatro momentos. Vocês cuidam da festa; a gente cuida da tecnologia.</p>
+      </div>
+
+      <div class="lp-passo">
+        <div>
+          <div class="lp-rot"><b>01</b>Antes da festa</div>
+          <h3>A gente monta a sua festa</h3>
+          <p>Nossa equipe cria a festa com o nome do homenageado, a data e as brincadeiras, e libera o login de cada anfitrião. Dá para dar o nome que quiser a cada jogo e escrever as próprias perguntas.</p>
+          <div class="lp-chips"><span>Link exclusivo</span><span>Anfitriões com senha</span><span>Nomes personalizados</span></div>
+        </div>
+        <div class="lp-palco"><div class="lp-cel" aria-hidden="true"><div class="lp-tela">
+          <small>Área dos anfitriões</small><b>Brincadeiras</b>
+          <div class="lin"><span>Palpite do Nascimento</span><i class="sw2"></i></div>
+          <div class="lin"><span>Mural de Recados</span><i class="sw2"></i></div>
+          <div class="lin"><span>Verdadeiro ou Falso</span><i class="sw2"></i></div>
+          <div class="lin"><span>Mímica</span><i class="sw2 off"></i></div>
+          <div class="lin"><span>Batata-Quente</span><i class="sw2 off"></i></div>
+        </div></div></div>
+      </div>
+
+      <div class="lp-passo inv">
+        <div>
+          <div class="lp-rot"><b>02</b>Na chegada</div>
+          <h3>Cada convidado entra pelo link</h3>
+          <p>O link vai no grupo do WhatsApp ou num QR Code na mesa. Cadastro em segundos, só com nome e telefone, em qualquer celular.</p>
+          <div class="lp-chips"><span>Grupo do WhatsApp</span><span>QR Code</span><span>Sem senha para o convidado</span></div>
+        </div>
+        <div class="lp-palco"><div class="lp-cel" aria-hidden="true"><div class="lp-tela">
+          <small>Bem-vindo à festa!</small><b>Faça seu cadastro</b>
+          <div class="campo">Nome</div><div class="campo">Sobrenome</div><div class="campo">(27) 9 ____-____</div>
+          <div class="bt">Entrar nas brincadeiras</div>
+        </div></div></div>
+      </div>
+
+      <div class="lp-passo">
+        <div>
+          <div class="lp-rot"><b>03</b>Durante a festa</div>
+          <h3>As brincadeiras acontecem ao vivo</h3>
+          <p>Os anfitriões liberam cada jogo na hora certa. Todo mundo responde, gira e torce pelo próprio celular, e o placar aparece na hora.</p>
+          <div class="lp-chips"><span>Tempo real</span><span>Placar ao vivo</span><span>Tutorial em cada jogo</span></div>
+        </div>
+        <div class="lp-palco"><div class="lp-cel" aria-hidden="true"><div class="lp-tela">
+          <small>Palpite do Nascimento</small><b>Gire e aposte!</b>
+          <div class="slot"><span>4</span><span>9</span><span>cm</span></div>
+          <div class="slot"><span>3</span><span>2</span><span>kg</span></div>
+          <div class="bt">Girar</div>
+        </div></div></div>
+      </div>
+
+      <div class="lp-passo inv">
+        <div>
+          <div class="lp-rot"><b>04</b>No final</div>
+          <h3>Pódio, vencedores e recados de lembrança</h3>
+          <p>Cada jogo termina com o vencedor na tela de todos. E os recados que os convidados deixaram ficam guardados para os anfitriões.</p>
+          <div class="lp-chips"><span>Pódio</span><span>Mural de recados</span><span>Copiar todos os recados</span></div>
+        </div>
+        <div class="lp-palco"><div class="lp-cel" aria-hidden="true"><div class="lp-tela">
+          <small>Fim de jogo</small><b>Pódio</b>
+          <div class="pod"><i style="height:70%;background:#5DB7E5">2</i><i style="height:100%;background:#F6C23A">1</i><i style="height:52%;background:#EF4B2C">3</i></div>
+          <div class="lin"><span>🏆 Maria Clara</span><b style="font-size:13px">18 acertos</b></div>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-sec lp-esc">
+    <div class="lp-w lp-duas">
+      <div>
+        <span class="lp-chapeu">Para os anfitriões</span>
+        <h2 class="lp-t">Vocês comandam a festa <em>pelo celular</em></h2>
+        <p class="lp-lead">Um painel só para os anfitriões, com quantos acessos forem precisos. Sem planilha, sem papelzinho, sem microfone emprestado.</p>
+      </div>
+      <ul class="lp-lista">
+        <li><b>Liberar e bloquear cada brincadeira</b><span>Os convidados só veem o que vocês soltarem.</span></li>
+        <li><b>Sortear, soltar perguntas e revelar respostas</b><span>Com contagem ao vivo de quem respondeu o quê.</span></li>
+        <li><b>Conferir quem ganhou</b><span>Resultado do palpite, classificação e pódio prontos.</span></li>
+        <li><b>Guardar os recados</b><span>Todas as mensagens num lugar só, para copiar e guardar.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lp-sec lp-cla">
+    <div class="lp-w">
+      <div class="lp-centro">
+        <span class="lp-chapeu">As brincadeiras</span>
+        <h2 class="lp-t">Seis jogos prontos <em>para animar a festa</em></h2>
+      </div>
+      <div class="lp-jogos">
+        <div class="lp-jogo" style="--c:#F6C23A"><svg><use href="#estrela"/></svg><b>Palpite do Nascimento</b><span>Caça-níquel para apostar na altura e no peso do bebê. Ganha quem cravar os dois.</span></div>
+        <div class="lp-jogo" style="--c:#EF4B2C"><svg><use href="#coracao"/></svg><b>Mural de Recados</b><span>Cada convidado deixa um recado com carinho para o bebê e para os papais.</span></div>
+        <div class="lp-jogo" style="--c:#5B2E83"><svg><use href="#balao"/></svg><b>Palavra Secreta</b><span>Cada um recebe uma palavra só sua. A cada sorteio, alguém sai. Vence a última.</span></div>
+        <div class="lp-jogo" style="--c:#5DB7E5"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="38" cy="60" r="32" fill="#2fbf63"/><circle cx="84" cy="60" r="32" fill="#e03a3a"/><text x="38" y="73" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">V</text><text x="84" y="73" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">F</text></svg><b>Verdadeiro ou Falso</b><span>Perguntas ao vivo sobre a família e curiosidades, com placar e pódio no celular de todos.</span></div>
+        <div class="lp-jogo" style="--c:#9CC23A"><svg><use href="#mamadeira"/></svg><b>Mímica</b><span>Duplas, roleta de temas e 60 segundos. Só quem faz a mímica vê a palavra.</span></div>
+        <div class="lp-jogo" style="--c:#E47800"><svg><use href="#batata"/></svg><b>Batata-Quente</b><span>A batata chega com uma prenda e esquenta sem parar. Fica quem sobrar.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-sec lp-branco">
+    <div class="lp-w">
+      <div class="lp-centro">
+        <span class="lp-chapeu">Feito para a festa brasileira</span>
+        <h2 class="lp-t">Simples para quem convida, <em>fácil para quem joga</em></h2>
+      </div>
+      <div class="lp-tres">
+        <div><b>Do jeito do WhatsApp</b><span>O link chega no grupo da família e abre direto no navegador. Nada para instalar.</span></div>
+        <div><b>A cara da sua festa</b><span>Nome do homenageado nos textos, jogos com o nome que vocês escolherem e perguntas sobre a família.</span></div>
+        <div><b>Uma equipe por trás</b><span>A gente prepara a festa, testa os jogos com vocês e fica de prontidão no grande dia.</span></div>
+      </div>
+      <div class="lp-centro" style="margin-top:40px">
+        <h3 class="lp-t" style="font-size:24px;color:#2B1840">Para que festas</h3>
+        <div class="lp-tipos"><span class="ok">Chá de bebê · pronto</span><span>Aniversário <small>em breve</small></span><span>Chá de panela <small>em breve</small></span><span>Casamento <small>em breve</small></span><span>Confraternização <small>em breve</small></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-sec lp-cla">
+    <div class="lp-w">
+      <div class="lp-centro"><span class="lp-chapeu">Dúvidas</span><h2 class="lp-t">Perguntas <em>frequentes</em></h2></div>
+      <div class="lp-faq">
+        <details><summary>Os convidados precisam baixar algum aplicativo?</summary><p>Não. O BK Game Party abre direto no navegador do celular, pelo link da festa. Funciona em Android e iPhone.</p></details>
+        <details><summary>Como os convidados entram na festa?</summary><p>Pelo link que vocês mandam no grupo ou por um QR Code impresso. Eles se cadastram só com nome e telefone.</p></details>
+        <details><summary>Quem conduz as brincadeiras?</summary><p>Os anfitriões, pela Área dos anfitriões, com login e senha liberados pela nossa equipe. Podem ser quantos anfitriões vocês quiserem.</p></details>
+        <details><summary>Dá para mudar os nomes dos jogos e as perguntas?</summary><p>Dá. Cada jogo pode ganhar o nome que vocês quiserem, e as perguntas do Verdadeiro ou Falso são escritas por vocês.</p></details>
+        <details><summary>Quanto custa?</summary><p>Cada festa é preparada sob medida. Fale com a gente pelo WhatsApp, conte a data e o tipo de festa, e a nossa equipe passa um orçamento.</p></details>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-sec lp-esc lp-centro">
+    <div class="lp-w">
+      <h2 class="lp-t">Sua próxima festa <em>começa aqui</em></h2>
+      <p class="lp-lead">Conte para a gente a data e o tipo de festa. Nossa equipe prepara tudo e passa um orçamento.</p>
+      <div class="lp-acoes" style="justify-content:center">
+        <a class="lp-btn p" href="https://wa.me/5527998075772?text=Ol%C3%A1%2C%20equipe%20BK!%20Quero%20o%20BK%20Game%20Party%20na%20minha%20festa." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="lp-btn s" href="#codigo-festa">Entrar numa festa</a>
+      </div>
+    </div>
+  </div>
+  <div class="lp-pe"><a href="https://bkservicoss.com.br/" target="_blank" rel="noopener">BK Serviços &amp; Sistemas ↗</a> · <a href="#equipe">Equipe BK</a></div>
 </section>
 
 <!-- EQUIPE BK: festas e acessos dos anfitriões -->
@@ -930,6 +1142,7 @@ function mostrar(v) {
   if (v !== 'mm') { clearTimeout(mm.timer); mm.timer = null; }
   if (v !== 'bq') { clearTimeout(bq.timer); bq.timer = null; }
   $('lnkAdm').parentNode.hidden = ['admin', 'festa', 'equipe'].includes(v);
+  document.body.classList.toggle('vitrine', v === 'festa');
   const tk = TUT_TELA[v];
   if (tk && !ler('gp-tut-' + tk) && !(v === 'fortune' && estado?.palpite)) setTimeout(() => { if ($('v-' + v).classList.contains('on')) abrirTutorial(tk); }, 400);
   window.scrollTo(0, 0);
@@ -2026,6 +2239,7 @@ $('fFesta').addEventListener('submit', async e => {
   history.replaceState(null, '', location.pathname + '?f=' + encodeURIComponent(c));
   iniciar();
 });
+document.querySelectorAll('a[href="#codigo-festa"]').forEach(l => l.addEventListener('click', e => { e.preventDefault(); $('codigo-festa').scrollIntoView({behavior: 'smooth', block: 'center'}); setTimeout(() => $('fCodigo').focus({preventScroll: true}), 450); }));
 $('lnkTroca').addEventListener('click', e => { e.preventDefault(); gravar('gp-festa', null); history.replaceState(null, '', location.pathname); semFesta(); mostrar('festa'); });
 
 // início

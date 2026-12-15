@@ -10,7 +10,7 @@ Projeto privado da BK Serviços & Sistemas.
 - Quando houver decisões a tomar, perguntar em checklist com opções para marcar.
 
 ## Mapa
-- `index.html`: o app inteiro (HTML, CSS e JavaScript). Telas: entrada = **página de apresentação do produto** (logo, código da festa, como funciona, brincadeiras, para que festas, botão de WhatsApp para orçamento; nunca mostrar preços), cadastro, BET do bebê, lista de brincadeiras, Mensagem de Carinho, Show do Bebezão, Mímica, Batata-Quente, Palavra Secreta, Área dos Papais (`#papais`) e o painel da equipe (`#equipe`).
+- `index.html`: o app inteiro (HTML, CSS e JavaScript). Telas: entrada = **página de apresentação do produto** no estilo de seções do festafacil.net (só a estrutura; classes `lp-*`, largura total com `body.vitrine`): herói, código da festa, jornada em 4 passos com celulares de demonstração, anfitriões, brincadeiras, diferenciais, tipos de festa, perguntas e WhatsApp para orçamento; nunca mostrar preços, cadastro, BET do bebê, lista de brincadeiras, Mensagem de Carinho, Show do Bebezão, Mímica, Batata-Quente, Palavra Secreta, Área dos Papais (`#papais`) e o painel da equipe (`#equipe`).
 - `supabase/001_tabelas.sql` (tabelas `gp_*`), `002_modelos.sql` (conteúdo do modelo Chá de Bebê), `003_funcoes.sql` (funções), `004_divulgacao.sql` (linha da prévia na Área da Equipe), `005_nomes_genericos.sql` (nomes pela função). Já aplicados no projeto Supabase; servem de registro e para recriar.
 - `previa.png` (1200 × 630) e `icone.png` (512 × 512), na identidade do BK Game Party; `marca/` com o logo e o símbolo.
 - `.github/workflows/divulgacao.yml` + `.github/divulgacao.py`: rotina **Prévia do WhatsApp** (cópia igual de `ferramentas/divulgacao.py` do `bkservicoss.github.io`).
